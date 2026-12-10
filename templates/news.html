@@ -2,15 +2,16 @@
 <html class="light" lang="ko">
 
 <head>
-  <meta property="og:title" content="대신공인중개사사무소 | 중계동 25년 경력 부동산" />
-  <meta property="og:description" content="중계동 최장기 경력, 3,850건 무사고 실무. 중계주공단지 실거래 데이터 기반 맞춤형 책임 중개를 제공합니다." />
-  <meta property="og:image" content="https://judosk-page.vercel.app/대신부동산_외관.jpg" />
-  <meta property="og:url" content="https://judosk-page.vercel.app/" />
+  <meta property="og:title" content="부동산 뉴스 &amp; 소식 | 대신부동산" />
+  <meta property="og:description" content="대신부동산이 전하는 중계동 부동산 뉴스, 정책 정보, 시장 동향을 확인하세요." />
+  <meta property="og:image" content="https://judosk-page.vercel.app/%EB%8C%80%EC%8B%A0%EB%B6%80%EB%8F%99%EC%82%B0_%EC%99%B8%EA%B4%80.jpg" />
+  <meta property="og:url" content="https://judosk-page.vercel.app/news" />
   <meta property="og:type" content="website" />
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <title>부동산 뉴스 & 소식 | 대신부동산</title>
+  <title>부동산 뉴스 &amp; 소식 | 대신부동산</title>
   <meta name="description" content="대신부동산이 전하는 중계동 부동산 뉴스, 정책 정보, 시장 동향을 확인하세요." />
+  <link rel="canonical" href="https://judosk-page.vercel.app/news" />
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
     rel="stylesheet" />
@@ -77,13 +78,14 @@
 {
   "@context": "https://schema.org",
   "@type": "Blog",
-  "@id": "https://judosk.vercel.app/news.html#blog",
+  "@id": "https://judosk-page.vercel.app/news#blog",
   "name": "대신부동산 중계동 부동산 소식 & 전문가 데이터 리포트",
   "description": "국토교통부 실거래가 및 KB부동산 시세 데이터를 바탕으로 작성되는 25년 전통 대신부동산의 중계동 부동산 뉴스 및 시장 분석 리포트",
+  "url": "https://judosk-page.vercel.app/news",
   "publisher": {
     "@type": "RealEstateAgent",
     "name": "대신공인중개사사무소",
-    "url": "https://judosk.vercel.app/"
+    "url": "https://judosk-page.vercel.app/"
   }
 }
 </script>
@@ -93,12 +95,12 @@
   <header class="sticky top-0 w-full z-50 bg-surface border-b border-hairline shadow-sm">
     <nav class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
       <div class="flex items-center gap-xl">
-        <a class="text-2xl font-bold text-primary" href="index.html">대신부동산</a>
+        <a class="text-2xl font-bold text-primary" href="/">대신부동산</a>
         <div class="hidden md:flex gap-lg">
-          <a class="text-secondary font-medium hover:text-primary transition-colors" href="index.html">매물찾기</a>
-          <a class="text-primary font-bold border-b-2 border-primary pb-1" href="news.html">지역소식</a>
-          <a class="text-secondary font-medium hover:text-primary transition-colors" href="index.html#experts">전문가소개</a>
-          <a class="text-secondary font-medium hover:text-primary transition-colors" href="#">고객후기</a>
+          <a class="text-secondary font-medium hover:text-primary transition-colors" href="/#listings">매물찾기</a>
+          <a class="text-primary font-bold border-b-2 border-primary pb-1" href="/news">지역소식</a>
+          <a class="text-secondary font-medium hover:text-primary transition-colors" href="/#experts">전문가소개</a>
+          <a class="text-secondary font-medium hover:text-primary transition-colors" href="/#location">오시는길</a>
         </div>
       </div>
       <div class="flex items-center gap-md">
@@ -192,10 +194,7 @@
     </div>
 
     <div id="news-list">
-      <div class="flex flex-col items-center justify-center py-xl text-muted-text gap-md" id="loading-state">
-        <span class="material-symbols-outlined text-[48px] animate-spin">progress_activity</span>
-        <p>게시글을 불러오는 중입니다...</p>
-      </div>
+      <!--SSR_NEWS_LIST-->
     </div>
   </main>
 
@@ -214,14 +213,14 @@
 
   <nav
     class="fixed bottom-0 left-0 w-full flex justify-around items-center h-16 pb-safe bg-surface border-t border-hairline shadow-lg md:hidden z-50">
-    <a class="flex flex-col items-center justify-center text-secondary min-h-[44px] min-w-[44px]" href="index.html">
+    <a class="flex flex-col items-center justify-center text-secondary min-h-[44px] min-w-[44px]" href="/">
       <span class="material-symbols-outlined">home</span><span class="text-[10px]">홈</span>
     </a>
-    <a class="flex flex-col items-center justify-center text-secondary min-h-[44px] min-w-[44px]" href="#">
+    <a class="flex flex-col items-center justify-center text-secondary min-h-[44px] min-w-[44px]" href="/#listings">
       <span class="material-symbols-outlined">apartment</span><span class="text-[10px]">매물</span>
     </a>
     <a class="flex flex-col items-center justify-center text-primary font-bold min-h-[44px] min-w-[44px]"
-      href="news.html">
+      href="/news">
       <span class="material-symbols-outlined">newspaper</span><span class="text-[10px]">소식</span>
     </a>
     <a class="flex flex-col items-center justify-center text-secondary min-h-[44px] min-w-[44px]"
@@ -234,18 +233,19 @@
     class="w-full py-xl px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-base bg-surface-container-low border-t border-hairline mt-xl mb-16 md:mb-0">
     <div class="flex flex-col items-center md:items-start gap-sm">
       <span class="font-bold text-secondary">대신부동산</span>
-      <p class="text-xs text-muted-text text-center md:text-left">© since 1998 노원구 중계동 전문 부동산. All rights reserved.</p>
+      <p class="text-xs text-muted-text text-center md:text-left">© since 1999 노원구 중계동 전문 부동산. All rights reserved.</p>
     </div>
     <div class="flex gap-lg">
-      <a class="text-muted-text text-xs hover:text-on-surface" href="#">이용약관</a>
-      <a class="text-muted-text text-xs hover:text-on-surface" href="#">개인정보처리방침</a>
-      <a class="text-muted-text text-xs hover:text-on-surface" href="#">찾아오시는길</a>
-      <a class="text-primary font-bold text-xs hover:text-on-surface" href="admin.html" id="agent-login-btn">Agent
+      <a class="text-muted-text text-xs hover:text-on-surface" href="/">홈</a>
+      <a class="text-muted-text text-xs hover:text-on-surface" href="/#listings">추천매물</a>
+      <a class="text-muted-text text-xs hover:text-on-surface" href="/#location">찾아오시는길</a>
+      <a class="text-primary font-bold text-xs hover:text-on-surface" href="/admin" id="agent-login-btn">Agent
         Login</a>
     </div>
   </footer>
 
-  <script src="db.js"></script>
+  <!--SSR_INITIAL_DATA-->
+  <script src="/db.js"></script>
   <script>
     const CATEGORY_COLORS = {
       '정책': 'bg-blue-100 text-blue-700',
@@ -255,7 +255,7 @@
       '전문가칼럼': 'bg-pink-100 text-pink-700'
     };
 
-    let allPosts = [];
+    let allPosts = Array.isArray(window.__INITIAL_POSTS__) ? window.__INITIAL_POSTS__ : [];
     let activeCat = '전체';
     let searchQuery = '';
 
@@ -276,7 +276,7 @@
         container.innerHTML = `<div class="flex flex-col items-center justify-center py-xl text-muted-text gap-md">
       <span class="material-symbols-outlined text-[48px]">search_off</span>
       <p class="text-lg font-medium">게시글이 없습니다.</p>
-      ${isAdmin() ? `<a href="news-write.html" class="px-lg py-sm bg-primary text-white rounded-xl font-bold hover:opacity-90 transition-all">첫 글 작성하기</a>` : ''}
+      ${isAdmin() ? `<a href="/news-write" class="px-lg py-sm bg-primary text-white rounded-xl font-bold hover:opacity-90 transition-all">첫 글 작성하기</a>` : ''}
     </div>`;
         return;
       }
@@ -285,9 +285,10 @@
     ${filtered.map((post, i) => {
         const summary = markdownToText(post.content || '').slice(0, 80);
         const color = getColor(post.category);
+        const href = `/news/${encodeURIComponent(post.id)}`;
         if (i === 0) {
-          return `<article class="lg:col-span-2 bento-card-hover bg-white border border-hairline rounded-xl overflow-hidden cursor-pointer" onclick="location.href='news-detail.html?id=${post.id}'">
-          <div class="flex flex-col md:flex-row h-full">
+          return `<article class="lg:col-span-2 bento-card-hover bg-white border border-hairline rounded-xl overflow-hidden">
+          <a href="${href}" class="flex flex-col md:flex-row h-full text-inherit no-underline">
             <div class="md:w-1/2 relative bg-surface-container-low flex items-center justify-center h-48 md:h-auto">
               <span class="material-symbols-outlined text-[80px] text-primary/20">article</span>
               <div class="absolute top-4 left-4"><span class="px-3 py-1 bg-primary text-white text-xs font-bold rounded-full">LATEST</span></div>
@@ -306,27 +307,29 @@
                 <span class="material-symbols-outlined text-primary">arrow_forward</span>
               </div>
             </div>
-          </div>
+          </a>
         </article>`;
         }
-        return `<article class="bento-card-hover bg-white border border-hairline rounded-xl overflow-hidden cursor-pointer" onclick="location.href='news-detail.html?id=${post.id}'">
-        <div class="h-40 bg-surface-container-low flex items-center justify-center">
-          <span class="material-symbols-outlined text-[56px] text-primary/20">article</span>
-        </div>
-        <div class="p-md">
-          <div class="flex gap-sm mb-sm">
-            <span class="px-2 py-0.5 rounded text-xs font-bold ${color}">${escapeHtml(post.category || '소식')}</span>
-            <span class="text-muted-text text-xs">${escapeHtml(post.date || '')}</span>
+        return `<article class="bento-card-hover bg-white border border-hairline rounded-xl overflow-hidden">
+        <a href="${href}" class="block h-full text-inherit no-underline">
+          <div class="h-40 bg-surface-container-low flex items-center justify-center">
+            <span class="material-symbols-outlined text-[56px] text-primary/20">article</span>
           </div>
-          <h3 class="font-bold text-base text-ink mb-sm line-clamp-2 hover:text-primary transition-colors">${escapeHtml(post.title || '')}</h3>
-          <p class="text-xs text-muted-text line-clamp-2">${escapeHtml(summary)}${summary.length >= 80 ? '…' : ''}</p>
-        </div>
+          <div class="p-md">
+            <div class="flex gap-sm mb-sm">
+              <span class="px-2 py-0.5 rounded text-xs font-bold ${color}">${escapeHtml(post.category || '소식')}</span>
+              <span class="text-muted-text text-xs">${escapeHtml(post.date || '')}</span>
+            </div>
+            <h3 class="font-bold text-base text-ink mb-sm line-clamp-2 hover:text-primary transition-colors">${escapeHtml(post.title || '')}</h3>
+            <p class="text-xs text-muted-text line-clamp-2">${escapeHtml(summary)}${summary.length >= 80 ? '…' : ''}</p>
+          </div>
+        </a>
       </article>`;
       }).join('')}
-    ${isAdmin() ? `<article class="bento-card-hover border-2 border-dashed border-primary/30 rounded-xl flex flex-col items-center justify-center p-lg cursor-pointer hover:bg-primary-tint transition-colors min-h-[200px]" onclick="location.href='news-write.html'">
+    ${isAdmin() ? `<a href="/news-write" class="bento-card-hover border-2 border-dashed border-primary/30 rounded-xl flex flex-col items-center justify-center p-lg hover:bg-primary-tint transition-colors min-h-[200px] no-underline">
       <span class="material-symbols-outlined text-[40px] text-primary/50 mb-sm">add_circle</span>
       <p class="text-primary/70 font-bold">새 글 작성</p>
-    </article>` : ''}
+    </a>` : ''}
   </div>`;
     }
 
@@ -353,9 +356,15 @@
     });
 
     (async () => {
-      allPosts = await getPosts();
-      document.getElementById('loading-state')?.remove();
-      renderList();
+      if (allPosts.length > 0) {
+        if (isAdmin()) renderList();
+        return;
+      }
+      const loaded = await getPosts();
+      if (loaded.length > 0) {
+        allPosts = loaded;
+        renderList();
+      }
     })();
   </script>
 </body>

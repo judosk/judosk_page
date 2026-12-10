@@ -2,28 +2,60 @@
 
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /news-write
+Disallow: /news-write.html
 
 # Explicit permissions for Generative AI & RAG Crawlers
 User-agent: GPTBot
 Allow: /
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /news-write
+Disallow: /news-write.html
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /news-write
+Disallow: /news-write.html
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /news-write
+Disallow: /news-write.html
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /news-write
+Disallow: /news-write.html
 
 User-agent: Claude-Web
 Allow: /
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /news-write
+Disallow: /news-write.html
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /news-write
+Disallow: /news-write.html
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /news-write
+Disallow: /news-write.html
 
 # Sitemap & LLMs Context Standard Location
 Sitemap: https://judosk-page.vercel.app/sitemap.xml

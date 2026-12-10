@@ -4,7 +4,7 @@ async function loadConfig() {
   if (_config) return _config;
   let api = {}, file = {};
   try { const r = await fetch('/api/config'); if (r.ok) api = await r.json(); } catch(e) {}
-  try { const r = await fetch('config/git_config.json'); if (r.ok) file = await r.json(); } catch(e) {}
+  try { const r = await fetch('/config/git_config.json'); if (r.ok) file = await r.json(); } catch(e) {}
   const apiTok = String(api.github_token || '').trim();
   const fileTok = String(file.github_token || '').trim();
   _config = {
@@ -57,12 +57,23 @@ async function _fetchFile(config) {
 async function getPosts() {
   try {
     const config = await loadConfig();
-    if (!config.github_owner || !config.github_repo) return [];
-    const { posts } = await _fetchFile(config);
-    return Array.isArray(posts) ? posts.sort((a, b) => new Date(b.date) - new Date(a.date)) : [];
-  } catch(e) {
-    return [];
-  }
+    if (config.github_owner && config.github_repo) {
+      const { posts } = await _fetchFile(config);
+      if (Array.isArray(posts) && posts.length > 0) {
+        return posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+      }
+    }
+  } catch(e) {}
+  try {
+    const r = await fetch('/data/posts.json');
+    if (r.ok) {
+      const localPosts = await r.json();
+      if (Array.isArray(localPosts)) {
+        return localPosts.sort((a, b) => new Date(b.date) - new Date(a.date));
+      }
+    }
+  } catch(e) {}
+  return [];
 }
 
 async function getPost(id) {

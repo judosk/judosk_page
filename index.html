@@ -5,13 +5,14 @@
   <meta name="naver-site-verification" content="7a07da879a9ff5d538ae87dcf57ed323b1b0b8db" />
   <meta property="og:title" content="대신공인중개사사무소 | 중계동 25년 경력 부동산" />
   <meta property="og:description" content="중계동 최장기 경력, 3,850건 무사고 실무. 중계주공단지 실거래 데이터 기반 맞춤형 책임 중개를 제공합니다." />
-  <meta property="og:image" content="https://judosk-page.vercel.app/대신부동산_외관.jpg" />
+  <meta property="og:image" content="https://judosk-page.vercel.app/%EB%8C%80%EC%8B%A0%EB%B6%80%EB%8F%99%EC%82%B0_%EC%99%B8%EA%B4%80.jpg" />
   <meta property="og:url" content="https://judosk-page.vercel.app/" />
   <meta property="og:type" content="website" />
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <title>대신부동산 | 노원구 중계동 아파트 전문</title>
   <meta name="description" content="중계동 25년 경력 공인중개사 대신부동산. 한국공인중개사협회 중계동 분회장, 2억 공제보험 가입. 믿을 수 있는 부동산 중개 서비스." />
+  <link rel="canonical" href="https://judosk-page.vercel.app/" />
   <meta name="naver-site-verification" content="naverb2ff0627fed3ef7c491b2bc6d2005630" />
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
@@ -74,14 +75,16 @@
     {
       "@type": "RealEstateAgent",
       "@id": "https://judosk-page.vercel.app/#organization",
-      "name": "대신공인중개사사무소 (대신부동산)",
+      "name": "대신공인중개사사무소",
+      "legalName": "대신공인중개사사무소",
       "alternateName": ["대신부동산", "노원구 중계동 대신공인중개사"],
-      "image": "https://judosk-page.vercel.app/대신부동산_외관.jpg",
-      "telephone": "02-951-4900",
+      "description": "1999년 개업 이후 25년 이상 노원구 중계동 중계주공5단지 한자리에서 영업해 온 중계동·은행사거리 학군지 아파트 매매·전세·월세 전문 공인중개사사무소",
+      "image": "https://judosk-page.vercel.app/%EB%8C%80%EC%8B%A0%EB%B6%80%EB%8F%99%EC%82%B0_%EC%99%B8%EA%B4%80.jpg",
+      "telephone": "+82-2-951-4900",
       "url": "https://judosk-page.vercel.app/",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "서울특별시 노원구 중계동 중계주공5단지 1상가 104호",
+        "streetAddress": "중계동 중계주공5단지 1상가 104호",
         "addressLocality": "노원구",
         "addressRegion": "서울특별시",
         "postalCode": "01732",
@@ -91,6 +94,10 @@
         "@type": "GeoCoordinates",
         "latitude": 37.6482,
         "longitude": 127.0759
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "서울특별시 노원구 중계동"
       },
       "foundingDate": "1999-03-15",
       "priceRange": "₩₩",
@@ -114,13 +121,7 @@
         "은행사거리 학군지 아파트 분석",
         "KB부동산 시세조사 대표업소",
         "노원구 재건축 및 단지 정보"
-      ],
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "385",
-        "bestRating": "5"
-      }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -161,7 +162,7 @@
       </a>
       <nav class="hidden md:flex gap-8 items-center text-sm">
         <a class="text-primary font-bold" href="#listings">추천 매물</a>
-        <a class="text-muted-text font-medium hover:text-primary transition-colors" href="news.html">지역소식</a>
+        <a class="text-muted-text font-medium hover:text-primary transition-colors" href="/news">지역소식</a>
         <a class="text-muted-text font-medium hover:text-primary transition-colors" href="#experts">전문가·공간</a>
         <a class="text-muted-text font-medium hover:text-primary transition-colors" href="#location">오시는 길</a>
       </nav>
@@ -262,10 +263,10 @@
         <span class="flex items-center gap-0.5 font-medium text-primary">옆으로 넘겨보기 <span class="material-symbols-outlined text-[14px]">swipe_left</span></span>
       </div>
 
-      <!-- 대표 매물 5건: 모바일 가로 슬라이드 / PC 3+2 깔끔 배치 -->
-      <div class="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-2">
+      <!-- 대표 매물 5건: 단일 DOM으로 모바일 가로 슬라이드 / PC 3+2 배치 (중복 마크업 제거) -->
+      <div class="flex md:grid md:grid-cols-6 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-2">
         <!-- 매물 1: 중계주공5단지 501동 -->
-        <a href="tel:02-951-4900" class="w-[82vw] max-w-[310px] md:w-auto md:max-w-none shrink-0 snap-start bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col group">
+        <a href="tel:02-951-4900" class="w-[82vw] max-w-[310px] md:w-auto md:max-w-none md:col-span-2 shrink-0 snap-start bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col group">
           <div class="relative h-44 md:h-48 overflow-hidden">
             <div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
               style="background-image:url('주공5단지.png')"></div>
@@ -292,7 +293,7 @@
         </a>
 
         <!-- 매물 2: 중계주공4단지 402동 -->
-        <a href="tel:02-951-4900" class="w-[82vw] max-w-[310px] md:w-auto md:max-w-none shrink-0 snap-start bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col group">
+        <a href="tel:02-951-4900" class="w-[82vw] max-w-[310px] md:w-auto md:max-w-none md:col-span-2 shrink-0 snap-start bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col group">
           <div class="relative h-44 md:h-48 overflow-hidden">
             <div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
               style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuA5-RJnpyJsxaiR7Af5BSkb0ouwBEqNzxuej4puN9eqmZkdSm65nu-wKu4yMAHYDX2Z8oREvxyrVwJmkUpZqr_NFudeA3J0KD-Qlo-9s9ohyhtV2_RfcHJEIwLf7J9PSat_YQJOIPSTexKRBz5EBjKIbRrbFme24ycZSqXKHbQ1TdOOXO4heTt48keWN0ZqOi2615dO19uQ63CVZpaRjAPmvLMAzb4BiGfKPCFv5PIq3cFqxc287_eg46yOREXNvr1FaaqaxD46xjc2')"></div>
@@ -319,7 +320,7 @@
         </a>
 
         <!-- 매물 3: 중계동 건영3차 303동 -->
-        <a href="tel:02-951-4900" class="w-[82vw] max-w-[310px] md:w-auto md:max-w-none shrink-0 snap-start bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col group">
+        <a href="tel:02-951-4900" class="w-[82vw] max-w-[310px] md:w-auto md:max-w-none md:col-span-2 shrink-0 snap-start bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col group">
           <div class="relative h-44 md:h-48 overflow-hidden">
             <div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
               style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuD5qDHSq-NsqzFQCQm3ErIHEpUN6wmyMTCyKCSVeaKxLkNP-Irp12YTYxOsxKzlTwfg2WufMSJsMg99k-di1X7guEi2GH3kF5AJzvaXeSpY8zw5ekQ6chWDrts3JloVXFMfUV_AwMrixoJYHlNa4GrAaXQYlcaT_818iNgI6goA6NPnTmn1vPmD-p0f2pOhB4u5S0Fp0DEI2JudLTG10lJYxM1w_NyMAe7ln3xd-j2D8rmAB_Hi28xtl_hbUYVQDI-FsDaLukJrVRX6')"></div>
@@ -345,20 +346,20 @@
           </div>
         </a>
 
-        <!-- 모바일 슬라이드에서만 함께 이어지는 매물 4: 염광 102동 -->
-        <a href="tel:02-951-4900" class="w-[82vw] max-w-[310px] md:hidden shrink-0 snap-start bg-white rounded-2xl overflow-hidden shadow-md border border-slate-100 flex flex-col justify-between p-5">
+        <!-- 매물 4: 중계동 염광 102동 -->
+        <a href="tel:02-951-4900" class="w-[82vw] max-w-[310px] md:w-auto md:max-w-none md:col-span-3 shrink-0 snap-start bg-white rounded-2xl p-5 shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center justify-between mb-3 md:mb-2">
               <div class="flex gap-1.5">
                 <span class="bg-indigo-600 text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">올수리</span>
                 <span class="bg-emerald-600 text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">집주인 확인</span>
               </div>
-              <span class="text-rose-500 font-semibold text-[11px]">확인 2026.11.20</span>
+              <span class="text-rose-500 font-semibold text-[11px] md:text-xs">확인 2026.11.20</span>
             </div>
             <div class="flex items-center gap-1 text-muted-text text-xs font-medium mb-1">
               <span class="material-symbols-outlined text-[15px] text-primary">location_on</span> 중계동 염광 102동
             </div>
-            <h3 class="text-2xl font-extrabold text-ink mb-2">매매 9억</h3>
+            <h3 class="text-2xl font-extrabold text-ink mb-2 md:mb-1">매매 9억</h3>
             <p class="text-xs text-muted-text leading-relaxed mb-4">올수리 · 주인거주 · 상계역세권 · 입주일 협의 가능 · 융자없음</p>
           </div>
           <div class="grid grid-cols-3 border-t border-slate-100 pt-3 text-center text-xs">
@@ -368,67 +369,21 @@
           </div>
         </a>
 
-        <!-- 모바일 슬라이드에서만 함께 이어지는 매물 5: 중계주공2단지 207동 -->
-        <a href="tel:02-951-4900" class="w-[82vw] max-w-[310px] md:hidden shrink-0 snap-start bg-white rounded-2xl overflow-hidden shadow-md border border-slate-100 flex flex-col justify-between p-5">
+        <!-- 매물 5: 중계주공2단지 207동 -->
+        <a href="tel:02-951-4900" class="w-[82vw] max-w-[310px] md:w-auto md:max-w-none md:col-span-3 shrink-0 snap-start bg-white rounded-2xl p-5 shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center justify-between mb-3 md:mb-2">
               <div class="flex gap-1.5">
                 <span class="bg-amber-500 text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">로얄층·올수리</span>
                 <span class="bg-emerald-600 text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">집주인 확인</span>
               </div>
-              <span class="text-rose-500 font-semibold text-[11px]">확인 2026.11.20</span>
+              <span class="text-rose-500 font-semibold text-[11px] md:text-xs">확인 2026.11.20</span>
             </div>
             <div class="flex items-center gap-1 text-muted-text text-xs font-medium mb-1">
               <span class="material-symbols-outlined text-[15px] text-primary">location_on</span> 중계주공2단지 207동
             </div>
-            <h3 class="text-2xl font-extrabold text-ink mb-2">매매 4억 6,000</h3>
+            <h3 class="text-2xl font-extrabold text-ink mb-2 md:mb-1">매매 4억 6,000</h3>
             <p class="text-xs text-muted-text leading-relaxed mb-4">로얄층 · 나비공원 옆 · 올수리 · 조용한동 · 상계역 도보 8분</p>
-          </div>
-          <div class="grid grid-cols-3 border-t border-slate-100 pt-3 text-center text-xs">
-            <div><p class="text-muted-text text-[11px]">전용면적</p><p class="font-bold text-ink">44.52㎡</p></div>
-            <div class="border-x border-slate-100"><p class="text-muted-text text-[11px]">층수</p><p class="font-bold text-ink">7/15층</p></div>
-            <div><p class="text-muted-text text-[11px]">방향</p><p class="font-bold text-ink">남향</p></div>
-          </div>
-        </a>
-      </div>
-
-      <!-- PC 전용 하단 2열 추가 확인매물 (모바일 중복 방지) -->
-      <div class="hidden md:grid md:grid-cols-2 gap-6 mt-6">
-        <a href="tel:02-951-4900" class="bg-white rounded-2xl p-5 shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <div class="flex gap-1.5">
-                <span class="bg-indigo-600 text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">올수리</span>
-                <span class="bg-emerald-600 text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">집주인 확인</span>
-              </div>
-              <span class="text-rose-500 font-semibold text-xs">확인 2026.11.20</span>
-            </div>
-            <div class="flex items-center gap-1 text-muted-text text-xs font-medium mb-1">
-              <span class="material-symbols-outlined text-[15px] text-primary">location_on</span> 중계동 염광 102동
-            </div>
-            <h3 class="text-2xl font-extrabold text-ink mb-1">매매 9억</h3>
-            <p class="text-xs text-muted-text mb-4">올수리 · 주인거주 · 상계역세권 · 입주일 협의 가능 · 융자없음</p>
-          </div>
-          <div class="grid grid-cols-3 border-t border-slate-100 pt-3 text-center text-xs">
-            <div><p class="text-muted-text text-[11px]">전용면적</p><p class="font-bold text-ink">84.5㎡</p></div>
-            <div class="border-x border-slate-100"><p class="text-muted-text text-[11px]">층수</p><p class="font-bold text-ink">2/19층</p></div>
-            <div><p class="text-muted-text text-[11px]">방향</p><p class="font-bold text-ink">남향</p></div>
-          </div>
-        </a>
-        <a href="tel:02-951-4900" class="bg-white rounded-2xl p-5 shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <div class="flex gap-1.5">
-                <span class="bg-amber-500 text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">로얄층·올수리</span>
-                <span class="bg-emerald-600 text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">집주인 확인</span>
-              </div>
-              <span class="text-rose-500 font-semibold text-xs">확인 2026.11.20</span>
-            </div>
-            <div class="flex items-center gap-1 text-muted-text text-xs font-medium mb-1">
-              <span class="material-symbols-outlined text-[15px] text-primary">location_on</span> 중계주공2단지 207동
-            </div>
-            <h3 class="text-2xl font-extrabold text-ink mb-1">매매 4억 6,000</h3>
-            <p class="text-xs text-muted-text mb-4">로얄층 · 나비공원 옆 · 올수리 · 조용한동 · 상계역 도보 8분</p>
           </div>
           <div class="grid grid-cols-3 border-t border-slate-100 pt-3 text-center text-xs">
             <div><p class="text-muted-text text-[11px]">전용면적</p><p class="font-bold text-ink">44.52㎡</p></div>
@@ -447,7 +402,7 @@
             <span class="text-primary font-bold text-[11px] uppercase tracking-wider block mb-0.5">Local News</span>
             <h2 class="text-2xl md:text-3xl font-extrabold text-ink">중계동 최신 소식</h2>
           </div>
-          <a class="text-primary font-bold text-xs md:text-sm flex items-center gap-0.5 shrink-0" href="news.html">
+          <a class="text-primary font-bold text-xs md:text-sm flex items-center gap-0.5 shrink-0" href="/news">
             전체 게시글 <span class="material-symbols-outlined text-[18px]">chevron_right</span>
           </a>
         </div>
@@ -565,12 +520,12 @@
           서울특별시 노원구 중계동 중계주공5단지 1상가 104호 | 대표: 윤효숙 | 전화: 02-951-4900<br />
           사업자번호: 210-10-81967, 502-44-77580
         </p>
-        <div class="text-[11px] text-slate-400">© since 1998 노원구 중계동 전문 부동산. All rights reserved.</div>
+        <div class="text-[11px] text-slate-400">© since 1999 노원구 중계동 전문 부동산. All rights reserved.</div>
       </div>
       <div class="flex gap-5 text-xs">
-        <a class="text-muted-text hover:text-ink transition-colors" href="news.html">지역소식</a>
+        <a class="text-muted-text hover:text-ink transition-colors" href="/news">지역소식</a>
         <a class="text-muted-text hover:text-ink transition-colors" href="#listings">추천매물</a>
-        <a class="text-primary font-bold hover:text-ink transition-colors" href="admin.html" id="agent-login-btn">Agent Login</a>
+        <a class="text-primary font-bold hover:text-ink transition-colors" href="/admin" id="agent-login-btn">Agent Login</a>
       </div>
     </div>
   </footer>
@@ -584,7 +539,7 @@
     <a class="flex flex-col items-center justify-center text-muted-text hover:text-primary min-h-[44px] min-w-[44px]" href="#listings">
       <span class="material-symbols-outlined text-[22px]">apartment</span><span class="text-[10px]">매물</span>
     </a>
-    <a class="flex flex-col items-center justify-center text-muted-text hover:text-primary min-h-[44px] min-w-[44px]" href="news.html">
+    <a class="flex flex-col items-center justify-center text-muted-text hover:text-primary min-h-[44px] min-w-[44px]" href="/news">
       <span class="material-symbols-outlined text-[22px]">newspaper</span><span class="text-[10px]">소식</span>
     </a>
     <a class="flex flex-col items-center justify-center text-muted-text hover:text-primary min-h-[44px] min-w-[44px]" href="tel:02-951-4900">
@@ -619,14 +574,14 @@
       container.innerHTML = recent.map(post => {
         const colorClass = categoryColors[post.category] || 'bg-gray-100 text-gray-700';
         const summary = markdownToText(post.content || '').slice(0, 65);
-        return `<div class="w-[78vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 snap-start bg-white rounded-2xl p-5 shadow-sm hover:shadow-lg transition-all cursor-pointer border border-blue-100/80" onclick="location.href='news-detail.html?id=${post.id}'">
+        return `<a href="/news/${encodeURIComponent(post.id)}" class="block w-[78vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 snap-start bg-white rounded-2xl p-5 shadow-sm hover:shadow-lg transition-all border border-blue-100/80 no-underline text-inherit">
       <div class="flex items-center gap-2 mb-2.5">
         <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${colorClass}">${escapeHtml(post.category || '소식')}</span>
         <span class="text-[11px] text-muted-text">${escapeHtml(post.date || '')}</span>
       </div>
       <h3 class="font-bold text-base text-ink mb-1.5 leading-snug line-clamp-2">${escapeHtml(post.title || '')}</h3>
       <p class="text-xs text-muted-text line-clamp-2 leading-relaxed">${escapeHtml(summary)}${summary.length >= 65 ? '…' : ''}</p>
-    </div>`;
+    </a>`;
       }).join('');
     })();
   </script>

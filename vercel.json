@@ -1,7 +1,50 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "functions": {
+    "api/news.js": {
+      "includeFiles": "{data/posts.json,templates/news.html}"
+    },
+    "api/news-detail.js": {
+      "includeFiles": "{data/posts.json,templates/news-detail.html}"
+    },
+    "api/sitemap.js": {
+      "includeFiles": "data/posts.json"
+    }
+  },
+  "rewrites": [
+    { "source": "/news", "destination": "/api/news" },
+    { "source": "/news.html", "destination": "/api/news" },
+    { "source": "/news/:id", "destination": "/api/news-detail?id=:id" },
+    { "source": "/news-detail", "destination": "/api/news-detail" },
+    { "source": "/news-detail.html", "destination": "/api/news-detail" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" }
+  ],
   "headers": [
+    {
+      "source": "/admin",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/admin.html",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/news-write",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/news-write.html",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
     {
       "source": "/llms.txt",
       "headers": [
