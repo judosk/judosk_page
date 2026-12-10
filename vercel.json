@@ -1,5 +1,5 @@
 {
-  "cleanUrls": true,
+  "cleanUrls": false,
   "trailingSlash": false,
   "functions": {
     "api/news.js": {
@@ -13,6 +13,8 @@
     }
   },
   "rewrites": [
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/news-write", "destination": "/news-write.html" },
     { "source": "/news", "destination": "/api/news" },
     { "source": "/news.html", "destination": "/api/news" },
     { "source": "/news/:id", "destination": "/api/news-detail?id=:id" },
