@@ -478,7 +478,7 @@
         <!-- 전문가 3인: site-config.js 기반 렌더링 + 초기 SEO HTML -->
         <div id="experts-grid" class="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-2 mb-7 md:mb-10">
           <div class="w-[78vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 snap-start bg-white p-5 rounded-2xl border-2 border-emerald-600/40 shadow-md text-center">
-            <div class="h-5 mb-2 hidden md:block"></div>
+            <span class="inline-block bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-2.5">25년 정통 대표</span>
             <div class="w-24 h-24 mx-auto mb-3.5 rounded-full overflow-hidden border-[3px] border-emerald-600 shadow-sm bg-white">
               <img class="w-full h-full object-cover object-center" src="윤효숙 대표.jpg" alt="윤효숙 대표" />
             </div>
@@ -488,10 +488,10 @@
               "1999년부터 25년간 중계주공 단지의 모든 실거래 변화를 기록해 온 경험으로, 단 1건의 사고 없는 투명한 계약만을 중개합니다."
             </p>
           </div>
-          <div class="w-[78vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 snap-start bg-white p-5 rounded-2xl border-2 border-primary/40 shadow-md text-center relative">
-            <span class="inline-block bg-primary text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-2">실무 총괄 전담</span>
+          <div class="w-[78vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 snap-start bg-white p-5 rounded-2xl border-2 border-primary/40 shadow-md text-center">
+            <span class="inline-block bg-primary text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-2.5">실무 총괄 전담</span>
             <div class="w-24 h-24 mx-auto mb-3.5 rounded-full overflow-hidden border-[3px] border-primary shadow-sm bg-white">
-              <img class="w-full h-full object-cover object-top scale-110" src="양수현 실장.jpg" alt="양수현 실장" />
+              <img class="w-full h-full object-cover object-center scale-110" src="양수현 실장.jpg" alt="양수현 실장" />
             </div>
             <h3 class="font-extrabold text-lg text-ink">양수현 실장</h3>
             <p class="text-primary text-xs font-bold mt-0.5 mb-3">공인중개사 · 실무 총괄 (상담·계약 전담)</p>
@@ -500,9 +500,9 @@
             </p>
           </div>
           <div class="w-[78vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 snap-start bg-white p-5 rounded-2xl border-2 border-purple-600/40 shadow-md text-center">
-            <div class="h-5 mb-2 hidden md:block"></div>
+            <span class="inline-block bg-purple-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-2.5">현장 리포터</span>
             <div class="w-24 h-24 mx-auto mb-3.5 rounded-full overflow-hidden border-[3px] border-purple-600 shadow-sm bg-white">
-              <img class="w-full h-full object-contain object-bottom bg-white" src="총괄매니저.jpg" alt="조승관 총괄 매니저" />
+              <img class="w-full h-full object-contain object-center bg-white" src="총괄매니저.jpg" alt="조승관 총괄 매니저" />
             </div>
             <h3 class="font-extrabold text-lg text-ink">조승관 총괄 매니저</h3>
             <p class="text-purple-600 text-xs font-bold mt-0.5 mb-3">노원구 대표 부동산종합플랫폼 현장 리포터</p>
@@ -1037,18 +1037,15 @@
         }
       });
 
-      // 4. 전문가 목록 렌더링 (site-config.js 기반 — 얼굴이 또렷하게 보이는 96px 프로필)
+      // 4. 전문가 목록 렌더링 (site-config.js 기반 — 3명 모두 동일 높이 배지 + 96px 프로필 정렬)
       const expertsGrid = document.getElementById('experts-grid');
       if (expertsGrid && Array.isArray(cfg.EXPERTS)) {
         expertsGrid.innerHTML = cfg.EXPERTS.map((exp) => {
-          const isFeatured = Boolean(exp.featuredBadge);
-          const cardCls = exp.cardClass || (isFeatured
-            ? 'bg-white border-2 border-primary/40 shadow-md'
-            : 'bg-surface-alt border border-slate-100 shadow-sm');
-          const badgeHtml = isFeatured
-            ? `<span class="inline-block bg-primary text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-2">${escapeHtml(exp.featuredBadge)}</span>`
-            : `<div class="h-5 mb-2 hidden md:block"></div>`;
-          const imgCls = exp.imgClass || 'object-cover object-top';
+          const cardCls = exp.cardClass || 'bg-white border-2 border-primary/40 shadow-md';
+          const badgeHtml = exp.badgeText
+            ? `<span class="inline-block ${escapeHtml(exp.badgeClass || 'bg-primary')} text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-2.5">${escapeHtml(exp.badgeText)}</span>`
+            : '';
+          const imgCls = exp.imgClass || 'object-cover object-center';
           return `
           <div class="w-[78vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 snap-start ${cardCls} p-5 rounded-2xl text-center">
             ${badgeHtml}
