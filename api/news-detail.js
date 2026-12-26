@@ -113,7 +113,9 @@ module.exports = async function handler(req, res) {
       `<meta property="og:description" content="${escapedDesc}" />`,
       `<meta property="og:url" content="${canonicalUrl}" />`,
       `<meta property="og:type" content="article" />`,
-      `<meta property="og:image" content="${SITE_URL}/%EB%8C%80%EC%8B%A0%EB%B6%80%EB%8F%99%EC%82%B0_%EC%99%B8%EA%B4%80.jpg" />`,
+      `<meta property="og:image" content="${SITE_URL}/og-main-202612.jpg" />`,
+      `<meta property="og:image:width" content="1200" />`,
+      `<meta property="og:image:height" content="630" />`,
       `<script id="news-article-jsonld" type="application/ld+json">${escapeJsonForScript(jsonLd)}</script>`
     ].join('\n  ');
 
