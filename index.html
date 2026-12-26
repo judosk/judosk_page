@@ -621,53 +621,7 @@
       </div>
     </section>
 
-    <!-- 7. 고객 후기 / 최근 거래 요약 섹션 (하단 CTA 바로 위) -->
-    <section id="reviews" class="py-10 md:py-14 bg-white border-t border-slate-100">
-      <div class="max-w-6xl mx-auto px-4 md:px-10">
-        <div class="mb-5 md:mb-7">
-          <span class="text-primary font-bold text-[11px] uppercase tracking-wider block mb-0.5">Client Reviews</span>
-          <h2 class="text-2xl md:text-3xl font-extrabold text-ink">고객 후기 · 최근 거래 요약</h2>
-          <p class="text-xs md:text-sm text-muted-text mt-1">대신부동산과 함께하신 고객님들의 실제 계약 후기와 거래 이야기입니다.</p>
-        </div>
-        <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-          <div class="bg-surface-alt rounded-2xl p-5 border border-slate-200/70 flex flex-col justify-between gap-4">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-primary-tint text-primary">매매 계약</span>
-                <span class="text-[11px] text-slate-400">[거래 시기 입력]</span>
-              </div>
-              <p class="text-sm font-bold text-ink mb-2">[단지명·평형 입력]</p>
-              <p class="text-xs text-muted-text leading-relaxed">[실제 후기 1~3건 입력]</p>
-            </div>
-            <div class="pt-3 border-t border-slate-200/70 text-[11px] text-slate-400">대신부동산 실제 계약 고객</div>
-          </div>
-          <div class="bg-surface-alt rounded-2xl p-5 border border-slate-200/70 flex flex-col justify-between gap-4">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-primary-tint text-primary">전세·월세 계약</span>
-                <span class="text-[11px] text-slate-400">[거래 시기 입력]</span>
-              </div>
-              <p class="text-sm font-bold text-ink mb-2">[단지명·평형 입력]</p>
-              <p class="text-xs text-muted-text leading-relaxed">[실제 후기 1~3건 입력]</p>
-            </div>
-            <div class="pt-3 border-t border-slate-200/70 text-[11px] text-slate-400">대신부동산 실제 계약 고객</div>
-          </div>
-          <div class="bg-surface-alt rounded-2xl p-5 border border-slate-200/70 flex flex-col justify-between gap-4">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-primary-tint text-primary">학군지 이주 상담</span>
-                <span class="text-[11px] text-slate-400">[거래 시기 입력]</span>
-              </div>
-              <p class="text-sm font-bold text-ink mb-2">[단지명·평형 입력]</p>
-              <p class="text-xs text-muted-text leading-relaxed">[실제 후기 1~3건 입력]</p>
-            </div>
-            <div class="pt-3 border-t border-slate-200/70 text-[11px] text-slate-400">대신부동산 실제 계약 고객</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. 마무리 상담 CTA: 전화 · 문자 · 영업시간 안내 -->
+    <!-- 7. 마무리 상담 CTA: 전화 · 문자 · 영업시간 안내 -->
     <section class="py-10 md:py-14 px-4 md:px-10 bg-surface">
       <div class="max-w-5xl mx-auto bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl p-7 md:p-12 text-center shadow-xl">
         <h2 class="text-2xl md:text-4xl font-extrabold mb-2.5 tracking-tight break-keep">지금 바로 전문가와 상담하세요</h2>
@@ -1095,23 +1049,6 @@
         `).join('');
       }
 
-      // 5. 고객 후기 / 최근 거래 요약 렌더링 (site-config.js 기반)
-      const reviewsGrid = document.getElementById('reviews-grid');
-      if (reviewsGrid && Array.isArray(cfg.REVIEWS)) {
-        reviewsGrid.innerHTML = cfg.REVIEWS.map((rev) => `
-          <div class="bg-surface-alt rounded-2xl p-5 border border-slate-200/70 flex flex-col justify-between gap-4">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-primary-tint text-primary">${escapeHtml(rev.tag || '거래 후기')}</span>
-                <span class="text-[11px] text-slate-400">${escapeHtml(rev.date || '')}</span>
-              </div>
-              <p class="text-sm font-bold text-ink mb-2">${escapeHtml(rev.complex || '')}</p>
-              <p class="text-xs text-muted-text leading-relaxed break-keep">${escapeHtml(rev.text || '')}</p>
-            </div>
-            <div class="pt-3 border-t border-slate-200/70 text-[11px] text-slate-400">대신부동산 실제 계약 고객</div>
-          </div>
-        `).join('');
-      }
     })();
 
     (async () => {
