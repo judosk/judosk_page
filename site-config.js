@@ -147,6 +147,7 @@ const EXPERTS = [
     role: "공인중개사 · 중계동 분회장",
     roleClass: "text-primary",
     borderClass: "border-primary",
+    imgClass: "object-cover object-center",
     photo: "윤효숙 대표.jpg",
     fallbackPhoto: "https://lh3.googleusercontent.com/aida-public/AB6AXuDjU9fe8FSx3clQ2OBOtwouX0ngsyovNhwbQbii4lmKOl8rIRQ6FAkiG_E31RPxYMdtod_QVqfyK_9Tal-n_aZ2ZwxJ5t7-V9fiEVWV0bir-qRswqsHnMtg7ZGcXDL57T8FkNQmqdF9vFbo0cmy_737tUQsL3xEslQgsYJ1BdDvZvLpcjHwu_V0R7GS6sWfYaZY9WJk-ZYuei7ZDU6gnHbHfavKyVw-C9eG8PiWvLnjfn89HptY8leur1TEZ8pvIwUjgC_k6IOF6fUN",
     quote: "1999년부터 25년간 중계주공 단지의 모든 실거래 변화를 기록해 온 경험으로, 단 1건의 사고 없는 투명한 계약만을 중개합니다."
@@ -167,6 +168,7 @@ const EXPERTS = [
     role: "노원구 대표 부동산종합플랫폼 현장 리포터",
     roleClass: "text-purple-600",
     borderClass: "border-purple-600",
+    imgClass: "object-contain object-bottom bg-white",
     photo: "총괄매니저.jpg",
     fallbackPhoto: "https://lh3.googleusercontent.com/aida-public/AB6AXuBBvvZ-XJzjcS3UN8vg6xRAbawJWBotI9CyaZwLE4JVo2GYlHs5oJ094OTJLHBcv_bEIAalJJuPaks86wrfPc_i4TQY36-JrEmgBdMfb8syhnJGRljaQT0z6AWv8-t1DEJdr-HYQ-GrqrujqsONBztCGa6oqRIZxYVcZEeDY-jmwqAgDTFgzx1I5xAV58NP_CwOisAp7lAO_AZy9ISIhdj31wbtgrVqsaZW_YYfF_hRQT0ZfHolBLPgy2s05wQvpKlQ3XTccvbj4z3M",
     quote: "신속·정확한 현장 안내로 처음 방문하시는 고객님도 편안하게 매물을 보실 수 있도록 최선을 다하겠습니다."
