@@ -22,6 +22,7 @@ const LISTINGS_AS_OF = "2026.12.26";
 const OFFICE_LOCATION = {
   name: "대신공인중개사사무소",
   address: "서울시 노원구 중계로230 주공5단지1상가 104호 대신공인중개사사무소",
+  jibunAddress: "중계동 359-3 주공5단지1상가 104호",
   postalCode: "01732",
   lat: 37.6482,
   lng: 127.0759,
