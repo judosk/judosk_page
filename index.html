@@ -43,6 +43,14 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    .map-grid-bg {
+      background-color: #0f172a;
+      background-image:
+        linear-gradient(rgba(59, 130, 246, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.12) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
   </style>
   <script id="tailwind-config">
     tailwind.config = {
@@ -81,6 +89,37 @@
       "description": "1999년 개업 이후 25년 이상 노원구 중계동 중계주공5단지 한자리에서 영업해 온 중계동·은행사거리 학군지 아파트 매매·전세·월세 전문 공인중개사사무소",
       "image": "https://judosk-page.vercel.app/%EB%8C%80%EC%8B%A0%EB%B6%80%EB%8F%99%EC%82%B0_%EC%99%B8%EA%B4%80.jpg",
       "telephone": "+82-2-951-4900",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+82-2-951-4900",
+          "contactType": "customer service",
+          "areaServed": "KR",
+          "availableLanguage": ["Korean"]
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+82-10-2855-5548",
+          "contactType": "sales",
+          "contactOption": "SMS",
+          "areaServed": "KR",
+          "availableLanguage": ["Korean"]
+        }
+      ],
+      "openingHours": ["Mo-Sa 09:00-19:00"],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "09:00",
+          "closes": "19:00"
+        }
+      ],
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "중개사무소 개설등록번호",
+        "value": "[개설등록번호]"
+      },
       "url": "https://judosk-page.vercel.app/",
       "address": {
         "@type": "PostalAddress",
@@ -160,22 +199,22 @@
         <span class="text-xl md:text-2xl font-extrabold text-primary tracking-tight">대신부동산</span>
         <span class="hidden sm:inline-block text-[11px] font-semibold text-muted-text bg-slate-100 px-2 py-0.5 rounded-full">중계동 since 1999</span>
       </a>
-      <nav class="hidden md:flex gap-8 items-center text-sm">
+      <nav class="hidden md:flex gap-7 items-center text-sm">
         <a class="text-primary font-bold" href="#listings">추천 매물</a>
         <a class="text-muted-text font-medium hover:text-primary transition-colors" href="/news">지역소식</a>
         <a class="text-muted-text font-medium hover:text-primary transition-colors" href="#experts">전문가·공간</a>
         <a class="text-muted-text font-medium hover:text-primary transition-colors" href="#location">오시는 길</a>
       </nav>
-      <a class="bg-primary text-white px-3.5 md:px-5 py-2 rounded-full text-xs md:text-sm font-bold hover:opacity-90 active:scale-95 transition-all flex items-center gap-1 shadow-md shadow-primary/25"
+      <a data-contact-phone class="bg-primary text-white px-3.5 md:px-5 py-2 rounded-full text-xs md:text-sm font-bold hover:opacity-90 active:scale-95 transition-all flex items-center gap-1 shadow-md shadow-primary/25"
         href="tel:02-951-4900">
-        <span class="material-symbols-outlined text-[18px]">call</span> 02-951-4900
+        <span class="material-symbols-outlined text-[18px]">call</span> <span data-phone-text>02-951-4900</span>
       </a>
     </div>
   </header>
 
   <main class="pt-14 md:pt-16">
     <!-- 1. Hero Section: 첫 화면 즉시 임팩트 -->
-    <section class="relative min-h-[460px] md:min-h-[540px] flex items-end overflow-hidden">
+    <section class="relative min-h-[470px] md:min-h-[550px] flex items-end overflow-hidden">
       <div class="absolute inset-0 z-0">
         <img alt="대신부동산 외관" class="w-full h-full object-cover object-top" src="대신부동산_외관.jpg?v=2" />
         <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-slate-950/15 md:bg-gradient-to-r md:from-slate-950/85 md:via-slate-950/50 md:to-slate-950/15"></div>
@@ -195,16 +234,28 @@
           <p class="text-sm md:text-base text-slate-100 drop-shadow-sm mb-5 leading-relaxed break-keep max-w-md">
             중계주공5단지 한자리 25년 · 3,850건 무사고 중개 · 2억 공제보험 가입. 은행사거리 학군지 아파트 매매·전세·월세 전문.
           </p>
-          <div class="flex items-center gap-2.5">
-            <a class="flex-1 sm:flex-none justify-center inline-flex items-center gap-1.5 bg-primary hover:bg-blue-600 text-white px-5 py-3.5 rounded-xl font-bold text-sm md:text-base shadow-lg shadow-blue-950/40 active:scale-95 transition-all"
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a data-contact-phone class="flex-1 sm:flex-none justify-center inline-flex items-center gap-1.5 bg-primary hover:bg-blue-600 text-white px-5 py-3.5 rounded-xl font-bold text-sm md:text-base shadow-lg shadow-blue-950/40 active:scale-95 transition-all"
               href="tel:02-951-4900">
               <span class="material-symbols-outlined text-[20px]">call</span> 바로 전화 상담
             </a>
-            <a class="flex-1 sm:flex-none justify-center inline-flex items-center gap-1 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white border border-white/35 px-5 py-3.5 rounded-xl font-bold text-sm md:text-base active:scale-95 transition-all"
+            <a data-contact-sms class="flex-1 sm:flex-none justify-center inline-flex items-center gap-1.5 bg-white/95 hover:bg-white text-slate-900 border border-white/80 px-5 py-3.5 rounded-xl font-bold text-sm md:text-base shadow-md active:scale-95 transition-all"
+              href="sms:010-2855-5548">
+              <span class="material-symbols-outlined text-[20px] text-primary">sms</span> 문자 남기기
+            </a>
+            <a data-contact-kakao class="hidden flex-1 sm:flex-none justify-center inline-flex items-center gap-1.5 bg-[#FEE500] hover:brightness-95 text-[#191919] px-5 py-3.5 rounded-xl font-bold text-sm md:text-base shadow-md active:scale-95 transition-all"
+              href="#" target="_blank" rel="noopener noreferrer">
+              <span class="material-symbols-outlined text-[20px]">chat_bubble</span> 카톡 문의
+            </a>
+            <a class="w-full sm:w-auto justify-center inline-flex items-center gap-1 bg-white/15 hover:bg-white/25 backdrop-blur-md text-white border border-white/30 px-4 py-3 rounded-xl font-semibold text-xs md:text-sm active:scale-95 transition-all"
               href="#listings">
-              추천 매물 보기 <span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+              추천 매물 보기 <span class="material-symbols-outlined text-[17px]">arrow_downward</span>
             </a>
           </div>
+          <p class="mt-3 flex items-center gap-1.5 text-[11px] sm:text-xs text-slate-200/95">
+            <span class="material-symbols-outlined text-[15px] text-amber-300 shrink-0">schedule</span>
+            <span data-business-hours>평일·토 09:00–19:00 / 일·공휴일 휴무 · 부재 시 문자 남겨주시면 회신</span>
+          </p>
         </div>
       </div>
     </section>
@@ -245,37 +296,37 @@
       </div>
     </section>
 
-    <!-- 3. 추천 매물: 모바일 가로 스와이프 / PC 깔끔한 그리드 -->
+    <!-- 3. 추천 매물: 클릭 시 상세 모달 오픈 (단일 DOM · 중복 제거) -->
     <section id="listings" class="py-10 md:py-16 max-w-6xl mx-auto px-4 md:px-10">
       <div class="flex justify-between items-end mb-5 md:mb-8">
         <div>
           <span class="text-primary font-bold text-[11px] uppercase tracking-wider block mb-0.5">Verified Listings</span>
           <h2 class="text-2xl md:text-3xl font-extrabold text-ink">대신부동산 추천 매물</h2>
-          <p class="text-xs md:text-sm text-muted-text mt-0.5">네이버부동산 집주인 확인매물 · 2026.11.20 기준</p>
+          <p class="text-xs md:text-sm text-muted-text mt-0.5">
+            네이버부동산 집주인 확인매물 · <span data-listings-as-of>2026.12.26</span> 기준 <span class="text-slate-400">· 카드 클릭 시 상세 안내</span>
+          </p>
         </div>
-        <a class="text-primary font-bold text-xs md:text-sm flex items-center gap-0.5 shrink-0" href="tel:02-951-4900">
+        <a data-contact-phone class="text-primary font-bold text-xs md:text-sm flex items-center gap-0.5 shrink-0" href="tel:02-951-4900">
           매물 문의 <span class="material-symbols-outlined text-[18px]">chevron_right</span>
         </a>
       </div>
 
       <!-- 모바일 가로 스와이프 안내 -->
       <div class="flex items-center justify-between text-[11px] text-muted-text mb-2.5 md:hidden">
-        <span>총 <strong class="text-primary">5건</strong>의 집주인 확인매물</span>
+        <span>총 <strong class="text-primary" id="listings-count">5건</strong>의 집주인 확인매물</span>
         <span class="flex items-center gap-0.5 font-medium text-primary">옆으로 넘겨보기 <span class="material-symbols-outlined text-[14px]">swipe_left</span></span>
       </div>
 
-      <!-- 대표 매물 5건: 단일 DOM으로 모바일 가로 슬라이드 / PC 3+2 배치 (중복 마크업 제거) -->
-      <div class="flex md:grid md:grid-cols-6 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-2">
-        <!-- 매물 1: 중계주공5단지 501동 -->
-        <a href="tel:02-951-4900" class="w-[82vw] max-w-[310px] md:w-auto md:max-w-none md:col-span-2 shrink-0 snap-start bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col group">
-          <div class="relative h-44 md:h-48 overflow-hidden">
-            <div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-              style="background-image:url('주공5단지.png')"></div>
+      <!-- 대표 매물 5건: site-config.js 기반 렌더링 + 초기 정적 SEO 콘텐츠 포함 -->
+      <div id="listings-grid" class="flex md:grid md:grid-cols-6 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-2">
+        <article data-listing-id="jugong5-501" role="button" tabindex="0" class="w-[82vw] max-w-[310px] md:w-auto md:max-w-none md:col-span-2 shrink-0 snap-start bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col group cursor-pointer text-left">
+          <div class="relative h-44 md:h-48 overflow-hidden bg-slate-900">
+            <img src="주공5단지.png" alt="중계주공5단지 501동" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
             <div class="absolute top-3 left-3 flex gap-1.5">
               <span class="bg-primary text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">특올수리</span>
               <span class="bg-emerald-600 text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">집주인 확인</span>
             </div>
-            <span class="absolute bottom-2.5 right-2.5 bg-black/65 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-0.5 rounded">확인 2026.11.20</span>
+            <span class="absolute bottom-2.5 right-2.5 bg-black/65 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-0.5 rounded">확인 2026.12.26</span>
           </div>
           <div class="p-4 flex-1 flex flex-col justify-between">
             <div>
@@ -291,18 +342,16 @@
               <div><p class="text-muted-text text-[11px]">방향</p><p class="font-bold text-ink">남향</p></div>
             </div>
           </div>
-        </a>
+        </article>
 
-        <!-- 매물 2: 중계주공4단지 402동 -->
-        <a href="tel:02-951-4900" class="w-[82vw] max-w-[310px] md:w-auto md:max-w-none md:col-span-2 shrink-0 snap-start bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col group">
-          <div class="relative h-44 md:h-48 overflow-hidden">
-            <div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-              style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuA5-RJnpyJsxaiR7Af5BSkb0ouwBEqNzxuej4puN9eqmZkdSm65nu-wKu4yMAHYDX2Z8oREvxyrVwJmkUpZqr_NFudeA3J0KD-Qlo-9s9ohyhtV2_RfcHJEIwLf7J9PSat_YQJOIPSTexKRBz5EBjKIbRrbFme24ycZSqXKHbQ1TdOOXO4heTt48keWN0ZqOi2615dO19uQ63CVZpaRjAPmvLMAzb4BiGfKPCFv5PIq3cFqxc287_eg46yOREXNvr1FaaqaxD46xjc2')"></div>
+        <article data-listing-id="jugong4-402" role="button" tabindex="0" class="w-[82vw] max-w-[310px] md:w-auto md:max-w-none md:col-span-2 shrink-0 snap-start bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col group cursor-pointer text-left">
+          <div class="relative h-44 md:h-48 overflow-hidden bg-slate-900">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5-RJnpyJsxaiR7Af5BSkb0ouwBEqNzxuej4puN9eqmZkdSm65nu-wKu4yMAHYDX2Z8oREvxyrVwJmkUpZqr_NFudeA3J0KD-Qlo-9s9ohyhtV2_RfcHJEIwLf7J9PSat_YQJOIPSTexKRBz5EBjKIbRrbFme24ycZSqXKHbQ1TdOOXO4heTt48keWN0ZqOi2615dO19uQ63CVZpaRjAPmvLMAzb4BiGfKPCFv5PIq3cFqxc287_eg46yOREXNvr1FaaqaxD46xjc2" alt="중계주공4단지 402동" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
             <div class="absolute top-3 left-3 flex gap-1.5">
               <span class="bg-green-600 text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">재건축</span>
               <span class="bg-emerald-600 text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">집주인 확인</span>
             </div>
-            <span class="absolute bottom-2.5 right-2.5 bg-black/65 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-0.5 rounded">확인 2026.11.20</span>
+            <span class="absolute bottom-2.5 right-2.5 bg-black/65 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-0.5 rounded">확인 2026.12.26</span>
           </div>
           <div class="p-4 flex-1 flex flex-col justify-between">
             <div>
@@ -318,18 +367,16 @@
               <div><p class="text-muted-text text-[11px]">방향</p><p class="font-bold text-ink">남향</p></div>
             </div>
           </div>
-        </a>
+        </article>
 
-        <!-- 매물 3: 중계동 건영3차 303동 -->
-        <a href="tel:02-951-4900" class="w-[82vw] max-w-[310px] md:w-auto md:max-w-none md:col-span-2 shrink-0 snap-start bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col group">
-          <div class="relative h-44 md:h-48 overflow-hidden">
-            <div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-              style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuD5qDHSq-NsqzFQCQm3ErIHEpUN6wmyMTCyKCSVeaKxLkNP-Irp12YTYxOsxKzlTwfg2WufMSJsMg99k-di1X7guEi2GH3kF5AJzvaXeSpY8zw5ekQ6chWDrts3JloVXFMfUV_AwMrixoJYHlNa4GrAaXQYlcaT_818iNgI6goA6NPnTmn1vPmD-p0f2pOhB4u5S0Fp0DEI2JudLTG10lJYxM1w_NyMAe7ln3xd-j2D8rmAB_Hi28xtl_hbUYVQDI-FsDaLukJrVRX6')"></div>
+        <article data-listing-id="geonyoung3-303" role="button" tabindex="0" class="w-[82vw] max-w-[310px] md:w-auto md:max-w-none md:col-span-2 shrink-0 snap-start bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col group cursor-pointer text-left">
+          <div class="relative h-44 md:h-48 overflow-hidden bg-slate-900">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5qDHSq-NsqzFQCQm3ErIHEpUN6wmyMTCyKCSVeaKxLkNP-Irp12YTYxOsxKzlTwfg2WufMSJsMg99k-di1X7guEi2GH3kF5AJzvaXeSpY8zw5ekQ6chWDrts3JloVXFMfUV_AwMrixoJYHlNa4GrAaXQYlcaT_818iNgI6goA6NPnTmn1vPmD-p0f2pOhB4u5S0Fp0DEI2JudLTG10lJYxM1w_NyMAe7ln3xd-j2D8rmAB_Hi28xtl_hbUYVQDI-FsDaLukJrVRX6" alt="중계동 건영3차 303동" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
             <div class="absolute top-3 left-3 flex gap-1.5">
               <span class="bg-orange-500 text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">학군인기</span>
               <span class="bg-emerald-600 text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">집주인 확인</span>
             </div>
-            <span class="absolute bottom-2.5 right-2.5 bg-black/65 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-0.5 rounded">확인 2026.11.20</span>
+            <span class="absolute bottom-2.5 right-2.5 bg-black/65 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-0.5 rounded">확인 2026.12.26</span>
           </div>
           <div class="p-4 flex-1 flex flex-col justify-between">
             <div>
@@ -345,17 +392,16 @@
               <div><p class="text-muted-text text-[11px]">방향</p><p class="font-bold text-ink">동향</p></div>
             </div>
           </div>
-        </a>
+        </article>
 
-        <!-- 매물 4: 중계동 염광 102동 -->
-        <a href="tel:02-951-4900" class="w-[82vw] max-w-[310px] md:w-auto md:max-w-none md:col-span-3 shrink-0 snap-start bg-white rounded-2xl p-5 shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col justify-between">
+        <article data-listing-id="yeomgwang-102" role="button" tabindex="0" class="w-[82vw] max-w-[310px] md:w-auto md:max-w-none md:col-span-3 shrink-0 snap-start bg-white rounded-2xl p-5 shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col justify-between cursor-pointer text-left">
           <div>
             <div class="flex items-center justify-between mb-3 md:mb-2">
               <div class="flex gap-1.5">
                 <span class="bg-indigo-600 text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">올수리</span>
                 <span class="bg-emerald-600 text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">집주인 확인</span>
               </div>
-              <span class="text-rose-500 font-semibold text-[11px] md:text-xs">확인 2026.11.20</span>
+              <span class="text-rose-500 font-semibold text-[11px] md:text-xs">확인 2026.12.26</span>
             </div>
             <div class="flex items-center gap-1 text-muted-text text-xs font-medium mb-1">
               <span class="material-symbols-outlined text-[15px] text-primary">location_on</span> 중계동 염광 102동
@@ -368,17 +414,16 @@
             <div class="border-x border-slate-100"><p class="text-muted-text text-[11px]">층수</p><p class="font-bold text-ink">2/19층</p></div>
             <div><p class="text-muted-text text-[11px]">방향</p><p class="font-bold text-ink">남향</p></div>
           </div>
-        </a>
+        </article>
 
-        <!-- 매물 5: 중계주공2단지 207동 -->
-        <a href="tel:02-951-4900" class="w-[82vw] max-w-[310px] md:w-auto md:max-w-none md:col-span-3 shrink-0 snap-start bg-white rounded-2xl p-5 shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col justify-between">
+        <article data-listing-id="jugong2-207" role="button" tabindex="0" class="w-[82vw] max-w-[310px] md:w-auto md:max-w-none md:col-span-3 shrink-0 snap-start bg-white rounded-2xl p-5 shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col justify-between cursor-pointer text-left">
           <div>
             <div class="flex items-center justify-between mb-3 md:mb-2">
               <div class="flex gap-1.5">
                 <span class="bg-amber-500 text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">로얄층·올수리</span>
                 <span class="bg-emerald-600 text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">집주인 확인</span>
               </div>
-              <span class="text-rose-500 font-semibold text-[11px] md:text-xs">확인 2026.11.20</span>
+              <span class="text-rose-500 font-semibold text-[11px] md:text-xs">확인 2026.12.26</span>
             </div>
             <div class="flex items-center gap-1 text-muted-text text-xs font-medium mb-1">
               <span class="material-symbols-outlined text-[15px] text-primary">location_on</span> 중계주공2단지 207동
@@ -391,7 +436,7 @@
             <div class="border-x border-slate-100"><p class="text-muted-text text-[11px]">층수</p><p class="font-bold text-ink">7/15층</p></div>
             <div><p class="text-muted-text text-[11px]">방향</p><p class="font-bold text-ink">남향</p></div>
           </div>
-        </a>
+        </article>
       </div>
     </section>
 
@@ -411,7 +456,7 @@
       </div>
     </section>
 
-    <!-- 5. 전문가 & 상담 공간 통합 섹션 (중복 제거 + 모바일 가로 스와이프) -->
+    <!-- 5. 전문가 & 상담 공간 통합 섹션 -->
     <section id="experts" class="py-10 md:py-16 bg-white">
       <div class="max-w-6xl mx-auto px-4 md:px-10">
         <div class="mb-6 md:mb-8">
@@ -420,12 +465,11 @@
           <p class="text-xs md:text-sm text-muted-text mt-1">중계주공5단지 1상가 104호 · 25년간 한자리에서 지켜온 신뢰</p>
         </div>
 
-        <!-- 전문가 3인: 모바일 가로 스와이프 / PC 3열 -->
-        <div class="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-2 mb-7 md:mb-10">
+        <!-- 전문가 3인: site-config.js 기반 렌더링 + 초기 SEO HTML -->
+        <div id="experts-grid" class="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-2 mb-7 md:mb-10">
           <div class="w-[78vw] max-w-[290px] md:w-auto md:max-w-none shrink-0 snap-start bg-surface-alt p-5 rounded-2xl border border-slate-100 shadow-sm">
             <div class="flex items-center gap-3.5 mb-3">
-              <img class="w-14 h-14 rounded-full object-cover border-2 border-primary shrink-0" src="윤효숙 대표.jpg" alt="윤효숙 대표"
-                onerror="this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuDjU9fe8FSx3clQ2OBOtwouX0ngsyovNhwbQbii4lmKOl8rIRQ6FAkiG_E31RPxYMdtod_QVqfyK_9Tal-n_aZ2ZwxJ5t7-V9fiEVWV0bir-qRswqsHnMtg7ZGcXDL57T8FkNQmqdF9vFbo0cmy_737tUQsL3xEslQgsYJ1BdDvZvLpcjHwu_V0R7GS6sWfYaZY9WJk-ZYuei7ZDU6gnHbHfavKyVw-C9eG8PiWvLnjfn89HptY8leur1TEZ8pvIwUjgC_k6IOF6fUN'" />
+              <img class="w-14 h-14 rounded-full object-cover border-2 border-primary shrink-0" src="윤효숙 대표.jpg" alt="윤효숙 대표" />
               <div>
                 <h3 class="font-extrabold text-base text-ink">윤효숙 대표</h3>
                 <p class="text-primary text-[11px] font-bold">공인중개사 · 중계동 분회장</p>
@@ -435,11 +479,9 @@
               "1999년부터 25년간 중계주공 단지의 모든 실거래 변화를 기록해 온 경험으로, 단 1건의 사고 없는 투명한 계약만을 중개합니다."
             </p>
           </div>
-
           <div class="w-[78vw] max-w-[290px] md:w-auto md:max-w-none shrink-0 snap-start bg-surface-alt p-5 rounded-2xl border border-slate-100 shadow-sm">
             <div class="flex items-center gap-3.5 mb-3">
-              <img class="w-14 h-14 rounded-full object-cover border-2 border-indigo-600 shrink-0" src="양수현 실장.jpg" alt="양수현 실장"
-                onerror="this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuAYzVd9lIHdOSurjC8lWbFm131Akv3GqJKKPYVTvN70jI2cNkXStiRQG_hte6u6iAsftWg-wVBTSpse6dFhH4SVsObkQGyqD4Z2BT-WTDycNchMxxtPdvPiO7hczd2quGRyR6TcGysOiql9akvP2B-eiHVJEQCM30k-pfpv6f9-GbQma-CJhBxeTbWM3J1T49K6rlBrFFHZ8lyUXQWMuX6tCJhJMCljwCjJy2_vVYCwVmmHa6J8C4OGp_5jkHBvMSqJ_6Vk48esqzcW'" />
+              <img class="w-14 h-14 rounded-full object-cover border-2 border-indigo-600 shrink-0" src="양수현 실장.jpg" alt="양수현 실장" />
               <div>
                 <h3 class="font-extrabold text-base text-ink">양수현 실장</h3>
                 <p class="text-indigo-600 text-[11px] font-bold">공인중개사 · 실거래 데이터 분석</p>
@@ -449,11 +491,9 @@
               "국토교통부 실거래가와 KB시세 추이를 기반으로 매수인과 매도인 모두가 만족하는 투명하고 정직한 책임 중개를 제공합니다."
             </p>
           </div>
-
           <div class="w-[78vw] max-w-[290px] md:w-auto md:max-w-none shrink-0 snap-start bg-surface-alt p-5 rounded-2xl border border-slate-100 shadow-sm">
             <div class="flex items-center gap-3.5 mb-3">
-              <img class="w-14 h-14 rounded-full object-cover border-2 border-slate-400 shrink-0" src="총괄매니저.jpg" alt="총괄 매니저"
-                onerror="this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuBBvvZ-XJzjcS3UN8vg6xRAbawJWBotI9CyaZwLE4JVo2GYlHs5oJ094OTJLHBcv_bEIAalJJuPaks86wrfPc_i4TQY36-JrEmgBdMfb8syhnJGRljaQT0z6AWv8-t1DEJdr-HYQ-GrqrujqsONBztCGa6oqRIZxYVcZEeDY-jmwqAgDTFgzx1I5xAV58NP_CwOisAp7lAO_AZy9ISIhdj31wbtgrVqsaZW_YYfF_hRQT0ZfHolBLPgy2s05wQvpKlQ3XTccvbj4z3M'" />
+              <img class="w-14 h-14 rounded-full object-cover border-2 border-slate-400 shrink-0" src="총괄매니저.jpg" alt="총괄 매니저" />
               <div>
                 <h3 class="font-extrabold text-base text-ink">총괄 매니저</h3>
                 <p class="text-slate-600 text-[11px] font-bold">현장 안내 · 고객 관리 총괄</p>
@@ -465,7 +505,7 @@
           </div>
         </div>
 
-        <!-- 매장 사진 3장: 모바일 가로 슬라이드 / PC 3열 -->
+        <!-- 매장 사진 3장: 외관 간판 상단 보존(object-top) -->
         <div class="flex md:grid md:grid-cols-3 gap-3.5 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 md:mx-0 md:px-0">
           <div class="w-[72vw] max-w-[270px] md:w-auto md:max-w-none shrink-0 snap-start relative rounded-2xl overflow-hidden shadow-md bg-slate-900 h-52 md:h-60 group">
             <img alt="대신부동산 외관 및 간판 전경" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" src="대신부동산_외관.jpg?v=2" />
@@ -492,18 +532,163 @@
       </div>
     </section>
 
-    <!-- 6. 마무리 상담 CTA: 강렬한 대비로 시선 집중 -->
+    <!-- 6. 오시는 길 섹션 (#location) -->
+    <section id="location" class="py-10 md:py-16 bg-surface border-t border-slate-200/70">
+      <div class="max-w-6xl mx-auto px-4 md:px-10">
+        <div class="mb-6 md:mb-8">
+          <span class="text-primary font-bold text-[11px] uppercase tracking-wider block mb-0.5">Location &amp; Visit</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-ink">오시는 길</h2>
+          <p class="text-xs md:text-sm text-muted-text mt-1">방문 전 전화·문자 주시면 역 픽업 및 주차 안내를 도와드립니다.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-5 md:gap-6 items-stretch">
+          <!-- 반응형 지도 카드 + 네이버/카카오 원클릭 길찾기 -->
+          <div class="md:col-span-3 bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200/80 flex flex-col">
+            <div class="relative flex-1 min-h-[220px] md:min-h-[260px] map-grid-bg flex flex-col items-center justify-center p-6 text-center text-white overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-br from-blue-950/60 via-transparent to-slate-950/70"></div>
+              <div class="relative z-10 flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg shadow-blue-900/60 mb-3 ring-4 ring-primary/30">
+                  <span class="material-symbols-outlined text-[26px]">location_on</span>
+                </div>
+                <p class="font-extrabold text-base md:text-lg tracking-tight">대신공인중개사사무소</p>
+                <p class="text-xs md:text-sm text-slate-200 mt-1 break-keep">서울특별시 노원구 중계동 중계주공5단지 1상가 104호 (01732)</p>
+                <span class="mt-2 inline-flex items-center gap-1 text-[11px] text-blue-200 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-full">
+                  은행사거리 도보 3분 · 중계주공5단지 1상가 1층
+                </span>
+              </div>
+            </div>
+            <div class="p-4 bg-white border-t border-slate-100 grid grid-cols-2 gap-2.5">
+              <a id="naver-map-btn" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%85%B8%EC%9B%90%EA%B5%AC%20%EC%A4%91%EA%B3%84%EB%8F%99%20%EC%A4%91%EA%B3%84%EC%A3%BC%EA%B3%B55%EB%8B%A8%EC%A7%80%201%EC%83%81%EA%B0%80%20104%ED%98%B8%20%EB%8C%80%EC%8B%A0%EA%B3%B5%EC%9D%B8%EC%A4%91%EA%B0%9C%EC%82%AC%EC%82%AC%EB%AC%B4%EC%86%8C"
+                target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-1.5 bg-[#03C75A] hover:brightness-95 text-white font-bold text-xs md:text-sm py-3 px-3 rounded-xl transition-all active:scale-95">
+                <span class="material-symbols-outlined text-[18px]">map</span> 네이버 지도 열기
+              </a>
+              <a id="kakao-map-btn" href="https://map.kakao.com/link/to/%EB%8C%80%EC%8B%A0%EA%B3%B5%EC%9D%B8%EC%A4%91%EA%B0%9C%EC%82%AC%EC%82%AC%EB%AC%B4%EC%86%8C,37.6482,127.0759"
+                target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-1.5 bg-[#FEE500] hover:brightness-95 text-[#191919] font-bold text-xs md:text-sm py-3 px-3 rounded-xl transition-all active:scale-95">
+                <span class="material-symbols-outlined text-[18px]">directions</span> 카카오맵 길찾기
+              </a>
+            </div>
+          </div>
+
+          <!-- 상세 주소 · 교통 · 주차 · 영업시간 카드 -->
+          <div class="md:col-span-2 bg-white rounded-2xl p-5 md:p-6 shadow-md border border-slate-200/80 flex flex-col justify-between gap-4">
+            <div class="space-y-4">
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary text-[22px] mt-0.5 shrink-0">pin_drop</span>
+                <div class="flex-1 min-w-0">
+                  <p class="text-xs font-bold text-ink mb-0.5">주소</p>
+                  <p class="text-xs md:text-sm text-slate-600 leading-relaxed break-keep">
+                    서울특별시 노원구 중계동 중계주공5단지 1상가 104호 (우 01732)
+                  </p>
+                  <button type="button" id="copy-address-btn"
+                    class="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-primary bg-primary-tint hover:bg-blue-100 px-2.5 py-1 rounded-lg transition-colors">
+                    <span class="material-symbols-outlined text-[14px]">content_copy</span> <span id="copy-address-label">주소 복사</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 pt-3 border-t border-slate-100">
+                <span class="material-symbols-outlined text-primary text-[22px] mt-0.5 shrink-0">directions_subway</span>
+                <div>
+                  <p class="text-xs font-bold text-ink mb-0.5">지하철 · 역 픽업 안내</p>
+                  <p class="text-xs text-slate-600 leading-relaxed break-keep">4호선 상계역 · 7호선 중계역 인근 (사전 연락 시 역 픽업 지원)</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 pt-3 border-t border-slate-100">
+                <span class="material-symbols-outlined text-primary text-[22px] mt-0.5 shrink-0">local_parking</span>
+                <div>
+                  <p class="text-xs font-bold text-ink mb-0.5">전용 주차장</p>
+                  <p class="text-xs text-slate-600 leading-relaxed break-keep">중계주공5단지 1상가 전용 주차장 무료 이용 가능</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 pt-3 border-t border-slate-100">
+                <span class="material-symbols-outlined text-primary text-[22px] mt-0.5 shrink-0">schedule</span>
+                <div>
+                  <p class="text-xs font-bold text-ink mb-0.5">영업시간</p>
+                  <p class="text-xs text-slate-600 leading-relaxed break-keep" data-business-hours>평일·토 09:00–19:00 / 일·공휴일 휴무 · 부재 시 문자 남겨주시면 회신</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 고객 후기 / 최근 거래 요약 섹션 (하단 CTA 바로 위) -->
+    <section id="reviews" class="py-10 md:py-14 bg-white border-t border-slate-100">
+      <div class="max-w-6xl mx-auto px-4 md:px-10">
+        <div class="mb-5 md:mb-7">
+          <span class="text-primary font-bold text-[11px] uppercase tracking-wider block mb-0.5">Client Reviews</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-ink">고객 후기 · 최근 거래 요약</h2>
+          <p class="text-xs md:text-sm text-muted-text mt-1">대신부동산과 함께하신 고객님들의 실제 계약 후기와 거래 이야기입니다.</p>
+        </div>
+        <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+          <div class="bg-surface-alt rounded-2xl p-5 border border-slate-200/70 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-primary-tint text-primary">매매 계약</span>
+                <span class="text-[11px] text-slate-400">[거래 시기 입력]</span>
+              </div>
+              <p class="text-sm font-bold text-ink mb-2">[단지명·평형 입력]</p>
+              <p class="text-xs text-muted-text leading-relaxed">[실제 후기 1~3건 입력]</p>
+            </div>
+            <div class="pt-3 border-t border-slate-200/70 text-[11px] text-slate-400">대신부동산 실제 계약 고객</div>
+          </div>
+          <div class="bg-surface-alt rounded-2xl p-5 border border-slate-200/70 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-primary-tint text-primary">전세·월세 계약</span>
+                <span class="text-[11px] text-slate-400">[거래 시기 입력]</span>
+              </div>
+              <p class="text-sm font-bold text-ink mb-2">[단지명·평형 입력]</p>
+              <p class="text-xs text-muted-text leading-relaxed">[실제 후기 1~3건 입력]</p>
+            </div>
+            <div class="pt-3 border-t border-slate-200/70 text-[11px] text-slate-400">대신부동산 실제 계약 고객</div>
+          </div>
+          <div class="bg-surface-alt rounded-2xl p-5 border border-slate-200/70 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-primary-tint text-primary">학군지 이주 상담</span>
+                <span class="text-[11px] text-slate-400">[거래 시기 입력]</span>
+              </div>
+              <p class="text-sm font-bold text-ink mb-2">[단지명·평형 입력]</p>
+              <p class="text-xs text-muted-text leading-relaxed">[실제 후기 1~3건 입력]</p>
+            </div>
+            <div class="pt-3 border-t border-slate-200/70 text-[11px] text-slate-400">대신부동산 실제 계약 고객</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. 마무리 상담 CTA: 전화 · 문자 · 영업시간 안내 -->
     <section class="py-10 md:py-14 px-4 md:px-10 bg-surface">
       <div class="max-w-5xl mx-auto bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl p-7 md:p-12 text-center shadow-xl">
         <h2 class="text-2xl md:text-4xl font-extrabold mb-2.5 tracking-tight break-keep">지금 바로 전문가와 상담하세요</h2>
         <p class="text-xs md:text-base text-slate-300 mb-6 max-w-xl mx-auto leading-relaxed break-keep">
           중계동 최장기 경력과 최다 실무 경험을 바탕으로 고객님의 자산을 가장 소중하게 중개합니다.
         </p>
-        <a class="inline-flex items-center justify-center gap-2.5 bg-primary hover:bg-blue-500 text-white px-8 py-4 rounded-full text-xl md:text-2xl font-extrabold shadow-2xl shadow-blue-900/50 hover:scale-105 active:scale-95 transition-all"
-          href="tel:02-951-4900">
-          <span class="material-symbols-outlined text-[28px]">call</span> 02-951-4900
-        </a>
-        <div class="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs md:text-sm text-slate-300 font-medium">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a data-contact-phone class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary hover:bg-blue-500 text-white px-7 py-4 rounded-full text-lg md:text-xl font-extrabold shadow-2xl shadow-blue-900/50 hover:scale-105 active:scale-95 transition-all"
+            href="tel:02-951-4900">
+            <span class="material-symbols-outlined text-[26px]">call</span> <span data-phone-text>02-951-4900</span>
+          </a>
+          <a data-contact-sms class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-900 px-7 py-4 rounded-full text-base md:text-lg font-extrabold shadow-lg hover:scale-105 active:scale-95 transition-all"
+            href="sms:010-2855-5548">
+            <span class="material-symbols-outlined text-[24px] text-primary">sms</span> 문자 남기기
+          </a>
+          <a data-contact-kakao class="hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#FEE500] hover:brightness-95 text-[#191919] px-7 py-4 rounded-full text-base md:text-lg font-extrabold shadow-lg hover:scale-105 active:scale-95 transition-all"
+            href="#" target="_blank" rel="noopener noreferrer">
+            <span class="material-symbols-outlined text-[24px]">chat_bubble</span> 카톡 문의
+          </a>
+        </div>
+        <p class="mt-4 inline-flex items-center justify-center gap-1.5 text-xs text-slate-300">
+          <span class="material-symbols-outlined text-[16px] text-amber-300 shrink-0">schedule</span>
+          <span data-business-hours>평일·토 09:00–19:00 / 일·공휴일 휴무 · 부재 시 문자 남겨주시면 회신</span>
+        </p>
+        <div class="mt-5 pt-5 border-t border-white/10 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs md:text-sm text-slate-300 font-medium">
           <span class="flex items-center gap-1"><span class="material-symbols-outlined text-primary-bright text-[18px]">directions_car</span> 상계·중계역 픽업</span>
           <span class="flex items-center gap-1"><span class="material-symbols-outlined text-primary-bright text-[18px]">local_parking</span> 전용 주차장 완비</span>
           <span class="flex items-center gap-1"><span class="material-symbols-outlined text-primary-bright text-[18px]">verified_user</span> 2억 공제보험 가입</span>
@@ -512,20 +697,21 @@
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer id="location" class="bg-white border-t border-slate-200 py-8 px-4 md:px-10 pb-24 md:pb-10">
+  <!-- Footer (pb-24 keeps footer completely clear above fixed mobile bottom nav) -->
+  <footer class="bg-white border-t border-slate-200 py-8 px-4 md:px-10 pb-24 md:pb-10">
     <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
       <div class="space-y-1">
         <div class="font-extrabold text-ink text-base">대신공인중개사사무소</div>
         <p class="text-xs text-muted-text leading-relaxed">
-          서울특별시 노원구 중계동 중계주공5단지 1상가 104호 | 대표: 윤효숙 | 전화: 02-951-4900<br />
-          사업자번호: 210-10-81967, 502-44-77580
+          서울특별시 노원구 중계동 중계주공5단지 1상가 104호 | 대표: 윤효숙 | 전화: <span data-phone-text>02-951-4900</span> | 문자: <span data-sms-text>010-2855-5548</span><br />
+          사업자번호: 210-10-81967, 502-44-77580 | 중개사무소 개설등록번호: <span id="footer-reg-no">[개설등록번호]</span>
         </p>
         <div class="text-[11px] text-slate-400">© since 1999 노원구 중계동 전문 부동산. All rights reserved.</div>
       </div>
       <div class="flex gap-5 text-xs">
         <a class="text-muted-text hover:text-ink transition-colors" href="/news">지역소식</a>
         <a class="text-muted-text hover:text-ink transition-colors" href="#listings">추천매물</a>
+        <a class="text-muted-text hover:text-ink transition-colors" href="#location">오시는길</a>
         <a class="text-primary font-bold hover:text-ink transition-colors" href="/admin" id="agent-login-btn">Agent Login</a>
       </div>
     </div>
@@ -534,20 +720,77 @@
   <!-- Mobile Bottom Navigation -->
   <nav
     class="fixed bottom-0 left-0 w-full flex justify-around items-center h-16 pb-safe bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-lg md:hidden z-50">
-    <a class="flex flex-col items-center justify-center text-primary font-bold min-h-[44px] min-w-[44px]" href="#">
+    <a class="flex-1 flex flex-col items-center justify-center text-primary font-bold min-h-[44px]" href="#">
       <span class="material-symbols-outlined text-[22px]">home</span><span class="text-[10px]">홈</span>
     </a>
-    <a class="flex flex-col items-center justify-center text-muted-text hover:text-primary min-h-[44px] min-w-[44px]" href="#listings">
+    <a class="flex-1 flex flex-col items-center justify-center text-muted-text hover:text-primary min-h-[44px]" href="#listings">
       <span class="material-symbols-outlined text-[22px]">apartment</span><span class="text-[10px]">매물</span>
     </a>
-    <a class="flex flex-col items-center justify-center text-muted-text hover:text-primary min-h-[44px] min-w-[44px]" href="/news">
+    <a class="flex-1 flex flex-col items-center justify-center text-muted-text hover:text-primary min-h-[44px]" href="/news">
       <span class="material-symbols-outlined text-[22px]">newspaper</span><span class="text-[10px]">소식</span>
     </a>
-    <a class="flex flex-col items-center justify-center text-muted-text hover:text-primary min-h-[44px] min-w-[44px]" href="tel:02-951-4900">
-      <span class="material-symbols-outlined text-[22px]">call</span><span class="text-[10px]">상담</span>
+    <a data-contact-sms class="flex-1 flex flex-col items-center justify-center text-muted-text hover:text-primary min-h-[44px]" href="sms:010-2855-5548">
+      <span class="material-symbols-outlined text-[22px]">sms</span><span class="text-[10px]">문자</span>
+    </a>
+    <a data-contact-phone class="flex-1 flex flex-col items-center justify-center text-primary font-bold min-h-[44px]" href="tel:02-951-4900">
+      <span class="material-symbols-outlined text-[22px]">call</span><span class="text-[10px]">전화</span>
+    </a>
+    <a data-contact-kakao class="hidden flex-1 flex flex-col items-center justify-center text-slate-900 font-bold min-h-[44px]" href="#" target="_blank" rel="noopener noreferrer">
+      <span class="material-symbols-outlined text-[22px]">chat_bubble</span><span class="text-[10px]">카톡</span>
     </a>
   </nav>
 
+  <!-- Listing Detail Modal -->
+  <div id="listing-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="listing-modal-dialog" class="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <!-- Close button -->
+      <button type="button" id="modal-close-btn" aria-label="닫기"
+        class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-slate-950/70 hover:bg-slate-950 text-white flex items-center justify-center transition-colors">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+
+      <!-- Scrollable body -->
+      <div class="overflow-y-auto flex-1">
+        <div id="modal-media" class="relative h-52 sm:h-60 bg-slate-900 overflow-hidden"></div>
+        <div class="p-5 sm:p-6">
+          <div id="modal-badges" class="flex flex-wrap items-center gap-1.5 mb-2"></div>
+          <p id="modal-location" class="flex items-center gap-1 text-xs sm:text-sm text-muted-text font-medium mb-1"></p>
+          <h3 id="modal-title" class="text-2xl sm:text-3xl font-extrabold text-ink mb-4"></h3>
+
+          <!-- Dynamic Spec Grid -->
+          <div id="modal-specs" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-4"></div>
+
+          <!-- Optional Memo -->
+          <div id="modal-memo-box" class="bg-surface-alt border border-slate-200/80 rounded-xl p-4">
+            <p class="text-xs font-bold text-ink mb-1 flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px] text-primary">info</span> 매물 특징 · 안내 메모
+            </p>
+            <p id="modal-memo" class="text-xs sm:text-sm text-slate-600 leading-relaxed break-keep"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Bottom CTA -->
+      <div class="border-t border-slate-200 bg-white p-4 shrink-0">
+        <div id="modal-cta-grid" class="grid grid-cols-2 gap-2.5">
+          <a id="modal-call-btn" href="tel:02-951-4900"
+            class="inline-flex items-center justify-center gap-1.5 bg-primary hover:bg-blue-600 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-md active:scale-95 transition-all">
+            <span class="material-symbols-outlined text-[19px]">call</span> 전화 상담
+          </a>
+          <a id="modal-sms-btn" href="sms:010-2855-5548"
+            class="inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-md active:scale-95 transition-all">
+            <span class="material-symbols-outlined text-[19px]">sms</span> 문자 문의
+          </a>
+          <a id="modal-kakao-btn" href="#" target="_blank" rel="noopener noreferrer"
+            class="hidden col-span-2 inline-flex items-center justify-center gap-1.5 bg-[#FEE500] hover:brightness-95 text-[#191919] font-bold text-sm py-3 px-4 rounded-xl shadow-sm active:scale-95 transition-all">
+            <span class="material-symbols-outlined text-[19px]">chat_bubble</span> 카톡 문의
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="site-config.js"></script>
   <script src="db.js"></script>
   <script>
     window.addEventListener('scroll', () => {
@@ -558,6 +801,314 @@
         header.classList.remove('shadow-md');
       }
     });
+
+    (function initSiteConfigUI() {
+      const cfg = window.SITE_CONFIG;
+      if (!cfg) return;
+
+      // 1. 연락처 · 영업시간 · 개설등록번호 일괄 바인딩
+      document.querySelectorAll('[data-contact-phone]').forEach((el) => {
+        el.setAttribute('href', 'tel:' + cfg.PHONE_NUMBER);
+      });
+      document.querySelectorAll('[data-phone-text]').forEach((el) => {
+        el.textContent = cfg.PHONE_NUMBER;
+      });
+      document.querySelectorAll('[data-contact-sms]').forEach((el) => {
+        el.setAttribute('href', 'sms:' + cfg.SMS_NUMBER);
+      });
+      document.querySelectorAll('[data-sms-text]').forEach((el) => {
+        el.textContent = cfg.SMS_NUMBER;
+      });
+      document.querySelectorAll('[data-business-hours]').forEach((el) => {
+        el.textContent = cfg.BUSINESS_HOURS;
+      });
+      document.querySelectorAll('[data-listings-as-of]').forEach((el) => {
+        el.textContent = cfg.LISTINGS_AS_OF;
+      });
+      const regEl = document.getElementById('footer-reg-no');
+      if (regEl) regEl.textContent = cfg.BROKERAGE_REGISTRATION_NO;
+
+      const kakaoUrl = String(cfg.KAKAO_CHAT_URL || '').trim();
+      document.querySelectorAll('[data-contact-kakao]').forEach((el) => {
+        if (kakaoUrl) {
+          el.setAttribute('href', kakaoUrl);
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      // 오시는 길 지도 링크 바인딩 & 주소 복사
+      const naverBtn = document.getElementById('naver-map-btn');
+      const kakaoBtn = document.getElementById('kakao-map-btn');
+      if (naverBtn && cfg.OFFICE_LOCATION) naverBtn.href = cfg.OFFICE_LOCATION.naverMapUrl;
+      if (kakaoBtn && cfg.OFFICE_LOCATION) kakaoBtn.href = cfg.OFFICE_LOCATION.kakaoMapUrl;
+
+      const copyBtn = document.getElementById('copy-address-btn');
+      const copyLabel = document.getElementById('copy-address-label');
+      if (copyBtn && cfg.OFFICE_LOCATION) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(cfg.OFFICE_LOCATION.address);
+            if (copyLabel) {
+              copyLabel.textContent = '주소가 복사되었습니다';
+              setTimeout(() => { copyLabel.textContent = '주소 복사'; }, 2000);
+            }
+          } catch (e) {
+            alert(cfg.OFFICE_LOCATION.address);
+          }
+        });
+      }
+
+      // 이미지 폴백 HTML 생성 유틸
+      function buildImageFallbackHtml(title, compact) {
+        return `<div class="w-full h-full bg-gradient-to-br from-slate-900 via-blue-950 to-slate-800 flex flex-col items-center justify-center text-white p-4 text-center">
+          <span class="material-symbols-outlined ${compact ? 'text-[36px]' : 'text-[44px]'} text-blue-300/80 mb-1.5">apartment</span>
+          <p class="font-bold ${compact ? 'text-sm' : 'text-base'} tracking-tight">${escapeHtml(title)}</p>
+          <p class="text-[11px] text-slate-300 mt-0.5">실제 매물 사진 준비 중</p>
+        </div>`;
+      }
+
+      function attachImageFallback(imgEl, title, compact) {
+        if (!imgEl) return;
+        imgEl.addEventListener('error', () => {
+          const parent = imgEl.parentElement;
+          if (!parent) return;
+          const fallback = document.createElement('div');
+          fallback.className = 'w-full h-full';
+          fallback.innerHTML = buildImageFallbackHtml(title, compact);
+          imgEl.replaceWith(fallback);
+        }, { once: true });
+      }
+
+      // 2. 추천 매물 렌더링 (단일 DOM · 이미지 오류 대체 UI · 모달 연결)
+      const listingsGrid = document.getElementById('listings-grid');
+      const listingsCount = document.getElementById('listings-count');
+      if (listingsCount && Array.isArray(cfg.LISTINGS)) {
+        listingsCount.textContent = cfg.LISTINGS.length + '건';
+      }
+
+      if (listingsGrid && Array.isArray(cfg.LISTINGS)) {
+        listingsGrid.innerHTML = cfg.LISTINGS.map((item, idx) => {
+          const isTopRow = idx < 3;
+          const colClass = isTopRow ? 'md:col-span-2' : 'md:col-span-3';
+          const fullName = `${item.complex} ${item.dong}`.trim();
+          const asOf = item.asOf || cfg.LISTINGS_AS_OF;
+
+          if (isTopRow) {
+            const mediaHtml = item.image
+              ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(fullName)}" class="listing-img w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-fallback-title="${escapeHtml(fullName)}" />`
+              : buildImageFallbackHtml(fullName, true);
+
+            return `<article data-listing-id="${escapeHtml(item.id)}" role="button" tabindex="0" class="w-[82vw] max-w-[310px] md:w-auto md:max-w-none ${colClass} shrink-0 snap-start bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col group cursor-pointer text-left">
+              <div class="relative h-44 md:h-48 overflow-hidden bg-slate-900">
+                ${mediaHtml}
+                <div class="absolute top-3 left-3 flex gap-1.5 z-10">
+                  <span class="${escapeHtml(item.badgeClass || 'bg-primary')} text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">${escapeHtml(item.badge || '')}</span>
+                  <span class="bg-emerald-600 text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">집주인 확인</span>
+                </div>
+                <span class="absolute bottom-2.5 right-2.5 z-10 bg-black/65 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-0.5 rounded">확인 ${escapeHtml(asOf)}</span>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-1 text-muted-text text-xs font-medium mb-1">
+                    <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-primary">location_on</span> ${escapeHtml(fullName)}</span>
+                    <span class="text-[11px] font-bold text-primary">상세 보기</span>
+                  </div>
+                  <h3 class="text-xl md:text-2xl font-extrabold text-ink mb-1">${escapeHtml(item.dealType)} ${escapeHtml(item.price)}</h3>
+                  <p class="text-xs text-muted-text mb-3 line-clamp-1">${escapeHtml(item.summary || '')}</p>
+                </div>
+                <div class="grid grid-cols-3 border-t border-slate-100 pt-3 text-center text-xs">
+                  <div><p class="text-muted-text text-[11px]">전용면적</p><p class="font-bold text-ink">${escapeHtml(item.exclusiveArea)}</p></div>
+                  <div class="border-x border-slate-100"><p class="text-muted-text text-[11px]">층수</p><p class="font-bold text-ink">${escapeHtml(item.floor)}</p></div>
+                  <div><p class="text-muted-text text-[11px]">방향</p><p class="font-bold text-ink">${escapeHtml(item.direction)}</p></div>
+                </div>
+              </div>
+            </article>`;
+          }
+
+          return `<article data-listing-id="${escapeHtml(item.id)}" role="button" tabindex="0" class="w-[82vw] max-w-[310px] md:w-auto md:max-w-none ${colClass} shrink-0 snap-start bg-white rounded-2xl p-5 shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col justify-between cursor-pointer text-left">
+            <div>
+              <div class="flex items-center justify-between mb-3 md:mb-2">
+                <div class="flex gap-1.5">
+                  <span class="${escapeHtml(item.badgeClass || 'bg-primary')} text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">${escapeHtml(item.badge || '')}</span>
+                  <span class="bg-emerald-600 text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">집주인 확인</span>
+                </div>
+                <span class="text-rose-500 font-semibold text-[11px] md:text-xs">확인 ${escapeHtml(asOf)}</span>
+              </div>
+              <div class="flex items-center justify-between gap-1 text-muted-text text-xs font-medium mb-1">
+                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-primary">location_on</span> ${escapeHtml(fullName)}</span>
+                <span class="text-[11px] font-bold text-primary">상세 보기</span>
+              </div>
+              <h3 class="text-2xl font-extrabold text-ink mb-2 md:mb-1">${escapeHtml(item.dealType)} ${escapeHtml(item.price)}</h3>
+              <p class="text-xs text-muted-text leading-relaxed mb-4">${escapeHtml(item.summary || '')}</p>
+            </div>
+            <div class="grid grid-cols-3 border-t border-slate-100 pt-3 text-center text-xs">
+              <div><p class="text-muted-text text-[11px]">전용면적</p><p class="font-bold text-ink">${escapeHtml(item.exclusiveArea)}</p></div>
+              <div class="border-x border-slate-100"><p class="text-muted-text text-[11px]">층수</p><p class="font-bold text-ink">${escapeHtml(item.floor)}</p></div>
+              <div><p class="text-muted-text text-[11px]">방향</p><p class="font-bold text-ink">${escapeHtml(item.direction)}</p></div>
+            </div>
+          </article>`;
+        }).join('');
+
+        listingsGrid.querySelectorAll('.listing-img').forEach((imgEl) => {
+          attachImageFallback(imgEl, imgEl.dataset.fallbackTitle || '매물 사진', true);
+        });
+      }
+
+      // 3. 매물 상세 모달 제어 (ESC · 배경 클릭 · 닫기 버튼)
+      const modal = document.getElementById('listing-modal');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalMedia = document.getElementById('modal-media');
+      const modalBadges = document.getElementById('modal-badges');
+      const modalLocation = document.getElementById('modal-location');
+      const modalTitle = document.getElementById('modal-title');
+      const modalSpecs = document.getElementById('modal-specs');
+      const modalMemoBox = document.getElementById('modal-memo-box');
+      const modalMemo = document.getElementById('modal-memo');
+      const modalCallBtn = document.getElementById('modal-call-btn');
+      const modalSmsBtn = document.getElementById('modal-sms-btn');
+      const modalKakaoBtn = document.getElementById('modal-kakao-btn');
+
+      function openListingModal(listingId) {
+        const item = (cfg.LISTINGS || []).find((l) => l.id === listingId);
+        if (!item || !modal) return;
+        const fullName = `${item.complex} ${item.dong}`.trim();
+        const asOf = item.asOf || cfg.LISTINGS_AS_OF;
+
+        // 사진 또는 대체 UI
+        if (item.image) {
+          modalMedia.innerHTML = `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(fullName)}" class="w-full h-full object-cover" />`;
+          attachImageFallback(modalMedia.querySelector('img'), fullName, false);
+        } else {
+          modalMedia.innerHTML = buildImageFallbackHtml(fullName, false);
+        }
+
+        // 배지
+        modalBadges.innerHTML = `
+          <span class="${escapeHtml(item.badgeClass || 'bg-primary')} text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">${escapeHtml(item.badge || '')}</span>
+          <span class="bg-emerald-600 text-white px-2.5 py-0.5 rounded-md font-bold text-[11px]">집주인 확인</span>
+          <span class="bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-md font-semibold text-[11px]">확인 ${escapeHtml(asOf)}</span>
+        `;
+
+        modalLocation.innerHTML = `<span class="material-symbols-outlined text-[16px] text-primary">location_on</span> ${escapeHtml(fullName)} · ${escapeHtml(item.floor)}`;
+        modalTitle.textContent = `${item.dealType} ${item.price}`;
+
+        // 조건부 스펙 항목 (미입력 값은 자동 숨김)
+        const areaText = item.supplyArea ? `${item.exclusiveArea} (공급 ${item.supplyArea})` : item.exclusiveArea;
+        const specs = [
+          { label: '면적', value: areaText },
+          { label: '층수', value: item.floor },
+          { label: '방향', value: item.direction },
+          { label: '방 / 욕실', value: item.roomsBaths },
+          { label: '입주 가능일', value: item.moveInDate },
+          { label: '관리비', value: item.maintenanceFee }
+        ].filter((s) => s.value && String(s.value).trim() !== '');
+
+        modalSpecs.innerHTML = specs.map((s) => `
+          <div class="bg-surface-alt rounded-xl p-3 border border-slate-100">
+            <p class="text-[11px] text-muted-text mb-0.5">${escapeHtml(s.label)}</p>
+            <p class="text-xs sm:text-sm font-bold text-ink break-keep">${escapeHtml(s.value)}</p>
+          </div>
+        `).join('');
+
+        // 메모 (조건부 표시)
+        const memoText = (item.memo || item.summary || '').trim();
+        if (memoText) {
+          modalMemo.textContent = memoText;
+          modalMemoBox.classList.remove('hidden');
+        } else {
+          modalMemoBox.classList.add('hidden');
+        }
+
+        // 하단 CTA 링크 (문자 본문에 매물명 자동 삽입)
+        const smsBody = `[대신부동산 문의] ${fullName} (${item.dealType} ${item.price}, 전용 ${item.exclusiveArea}) 매물 상담 문의드립니다.`;
+        modalCallBtn.href = 'tel:' + cfg.PHONE_NUMBER;
+        modalSmsBtn.href = `sms:${cfg.SMS_NUMBER}?body=${encodeURIComponent(smsBody)}`;
+        if (kakaoUrl) {
+          modalKakaoBtn.href = kakaoUrl;
+          modalKakaoBtn.classList.remove('hidden');
+        } else {
+          modalKakaoBtn.classList.add('hidden');
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeListingModal() {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      if (listingsGrid) {
+        listingsGrid.addEventListener('click', (e) => {
+          const card = e.target.closest('[data-listing-id]');
+          if (card) openListingModal(card.dataset.listingId);
+        });
+        listingsGrid.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            const card = e.target.closest('[data-listing-id]');
+            if (card) {
+              e.preventDefault();
+              openListingModal(card.dataset.listingId);
+            }
+          }
+        });
+      }
+
+      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeListingModal);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeListingModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+          closeListingModal();
+        }
+      });
+
+      // 4. 전문가 목록 렌더링 (site-config.js 기반)
+      const expertsGrid = document.getElementById('experts-grid');
+      if (expertsGrid && Array.isArray(cfg.EXPERTS)) {
+        expertsGrid.innerHTML = cfg.EXPERTS.map((exp) => `
+          <div class="w-[78vw] max-w-[290px] md:w-auto md:max-w-none shrink-0 snap-start bg-surface-alt p-5 rounded-2xl border border-slate-100 shadow-sm">
+            <div class="flex items-center gap-3.5 mb-3">
+              <img class="w-14 h-14 rounded-full object-cover border-2 ${escapeHtml(exp.borderClass || 'border-primary')} shrink-0"
+                src="${escapeHtml(exp.photo)}" alt="${escapeHtml(exp.name)}"
+                onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}" data-fallback="${escapeHtml(exp.fallbackPhoto || '')}" />
+              <div>
+                <h3 class="font-extrabold text-base text-ink">${escapeHtml(exp.name)}</h3>
+                <p class="${escapeHtml(exp.roleClass || 'text-primary')} text-[11px] font-bold">${escapeHtml(exp.role)}</p>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed break-keep">"${escapeHtml(exp.quote)}"</p>
+          </div>
+        `).join('');
+      }
+
+      // 5. 고객 후기 / 최근 거래 요약 렌더링 (site-config.js 기반)
+      const reviewsGrid = document.getElementById('reviews-grid');
+      if (reviewsGrid && Array.isArray(cfg.REVIEWS)) {
+        reviewsGrid.innerHTML = cfg.REVIEWS.map((rev) => `
+          <div class="bg-surface-alt rounded-2xl p-5 border border-slate-200/70 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-primary-tint text-primary">${escapeHtml(rev.tag || '거래 후기')}</span>
+                <span class="text-[11px] text-slate-400">${escapeHtml(rev.date || '')}</span>
+              </div>
+              <p class="text-sm font-bold text-ink mb-2">${escapeHtml(rev.complex || '')}</p>
+              <p class="text-xs text-muted-text leading-relaxed break-keep">${escapeHtml(rev.text || '')}</p>
+            </div>
+            <div class="pt-3 border-t border-slate-200/70 text-[11px] text-slate-400">대신부동산 실제 계약 고객</div>
+          </div>
+        `).join('');
+      }
+    })();
 
     (async () => {
       const posts = await getPosts();
