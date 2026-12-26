@@ -163,7 +163,7 @@ const EXPERTS = [
     cardClass: "bg-white border-2 border-primary/40 shadow-md",
     badgeText: "실무 총괄 전담",
     badgeClass: "bg-primary",
-    imgClass: "object-cover object-center scale-110",
+    imgClass: "object-cover object-center scale-105",
     photo: "양수현 실장.jpg",
     fallbackPhoto: "https://lh3.googleusercontent.com/aida-public/AB6AXuAYzVd9lIHdOSurjC8lWbFm131Akv3GqJKKPYVTvN70jI2cNkXStiRQG_hte6u6iAsftWg-wVBTSpse6dFhH4SVsObkQGyqD4Z2BT-WTDycNchMxxtPdvPiO7hczd2quGRyR6TcGysOiql9akvP2B-eiHVJEQCM30k-pfpv6f9-GbQma-CJhBxeTbWM3J1T49K6rlBrFFHZ8lyUXQWMuX6tCJhJMCljwCjJy2_vVYCwVmmHa6J8C4OGp_5jkHBvMSqJ_6Vk48esqzcW",
     quote: "매물 분석부터 현장 안내, 조건 협의, 계약 체결 및 잔금까지 모든 실무를 직접 전담합니다. 국토교통부 실거래가와 KB시세를 바탕으로 매수·매도인 모두가 안심하는 책임 중개를 약속드립니다."
@@ -177,7 +177,7 @@ const EXPERTS = [
     badgeText: "현장 리포터",
     badgeClass: "bg-purple-600",
     imgClass: "object-cover object-center",
-    photo: "총괄매니저.jpg?v=2",
+    photo: "총괄매니저.jpg?v=3",
     fallbackPhoto: "https://lh3.googleusercontent.com/aida-public/AB6AXuBBvvZ-XJzjcS3UN8vg6xRAbawJWBotI9CyaZwLE4JVo2GYlHs5oJ094OTJLHBcv_bEIAalJJuPaks86wrfPc_i4TQY36-JrEmgBdMfb8syhnJGRljaQT0z6AWv8-t1DEJdr-HYQ-GrqrujqsONBztCGa6oqRIZxYVcZEeDY-jmwqAgDTFgzx1I5xAV58NP_CwOisAp7lAO_AZy9ISIhdj31wbtgrVqsaZW_YYfF_hRQT0ZfHolBLPgy2s05wQvpKlQ3XTccvbj4z3M",
     quote: "신속·정확한 현장 안내로 처음 방문하시는 고객님도 편안하게 매물을 보실 수 있도록 최선을 다하겠습니다."
   }
