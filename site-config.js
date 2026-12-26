@@ -162,9 +162,9 @@ const EXPERTS = [
   },
   {
     name: "조승관 총괄 매니저",
-    role: "현장 안내 · 고객 관리 총괄",
-    roleClass: "text-slate-600",
-    borderClass: "border-slate-400",
+    role: "노원구 대표 부동산종합플랫폼 현장 리포터",
+    roleClass: "text-purple-600",
+    borderClass: "border-purple-600",
     photo: "총괄매니저.jpg",
     fallbackPhoto: "https://lh3.googleusercontent.com/aida-public/AB6AXuBBvvZ-XJzjcS3UN8vg6xRAbawJWBotI9CyaZwLE4JVo2GYlHs5oJ094OTJLHBcv_bEIAalJJuPaks86wrfPc_i4TQY36-JrEmgBdMfb8syhnJGRljaQT0z6AWv8-t1DEJdr-HYQ-GrqrujqsONBztCGa6oqRIZxYVcZEeDY-jmwqAgDTFgzx1I5xAV58NP_CwOisAp7lAO_AZy9ISIhdj31wbtgrVqsaZW_YYfF_hRQT0ZfHolBLPgy2s05wQvpKlQ3XTccvbj4z3M",
     quote: "신속·정확한 현장 안내로 처음 방문하시는 고객님도 편안하게 매물을 보실 수 있도록 최선을 다하겠습니다."
