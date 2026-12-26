@@ -21,14 +21,14 @@ const LISTINGS_AS_OF = "2026.12.26";
 // 3. 오시는 길 정보
 const OFFICE_LOCATION = {
   name: "대신공인중개사사무소",
-  address: "서울특별시 노원구 중계동 중계주공5단지 1상가 104호",
+  address: "서울시 노원구 중계로230 주공5단지1상가 104호 대신공인중개사사무소",
   postalCode: "01732",
   lat: 37.6482,
   lng: 127.0759,
-  naverMapUrl: "https://map.naver.com/p/search/" + encodeURIComponent("서울특별시 노원구 중계동 중계주공5단지 1상가 104호 대신공인중개사사무소"),
-  kakaoMapUrl: "https://map.kakao.com/link/to/" + encodeURIComponent("대신공인중개사사무소") + ",37.6482,127.0759",
+  naverMapUrl: "https://map.naver.com/p/search/" + encodeURIComponent("서울시 노원구 중계로230 주공5단지1상가 104호 대신공인중개사사무소"),
+  kakaoMapUrl: "https://map.kakao.com/link/search/" + encodeURIComponent("서울시 노원구 중계로 230"),
   transit: "4호선 상계역 · 7호선 중계역 인근 (사전 연락 시 역 픽업 안내)",
-  parking: "중계주공5단지 1상가 전용 주차장 무료 이용 가능"
+  parking: "주공5단지1상가 전용 주차장 무료 이용 가능"
 };
 
 // 4. 추천 매물 목록
@@ -206,3 +206,4 @@ window.SITE_CONFIG = {
   EXPERTS,
   REVIEWS
 };
+
