@@ -257,12 +257,50 @@
       '전문가칼럼': 'bg-pink-100 text-pink-700'
     };
 
+    const CATEGORY_COVERS = {
+      '정책': { bg: 'from-blue-950 via-blue-900 to-slate-900', accent: 'text-sky-300', pill: 'bg-sky-400/20 text-sky-200 border-sky-300/30', icon: 'policy', label: '부동산 정책 · 제도 분석' },
+      '지역소식': { bg: 'from-emerald-950 via-teal-900 to-slate-900', accent: 'text-emerald-300', pill: 'bg-emerald-400/20 text-emerald-200 border-emerald-300/30', icon: 'location_city', label: '중계동 지역 브리핑' },
+      '시장동향': { bg: 'from-slate-900 via-blue-950 to-amber-950', accent: 'text-amber-300', pill: 'bg-amber-400/20 text-amber-200 border-amber-300/30', icon: 'trending_up', label: '중계동 현장 시황 리포트' },
+      '단지정보': { bg: 'from-indigo-950 via-purple-900 to-slate-900', accent: 'text-purple-300', pill: 'bg-purple-400/20 text-purple-200 border-purple-300/30', icon: 'apartment', label: '핵심 단지 · 정비사업 분석' },
+      '전문가칼럼': { bg: 'from-slate-900 via-rose-950 to-slate-900', accent: 'text-rose-300', pill: 'bg-rose-400/20 text-rose-200 border-rose-300/30', icon: 'workspace_premium', label: '대신부동산 전문가 칼럼' }
+    };
+
     let allPosts = Array.isArray(window.__INITIAL_POSTS__) ? window.__INITIAL_POSTS__ : [];
     let activeCat = '전체';
     let searchQuery = '';
 
     function getColor(cat) {
       return CATEGORY_COLORS[cat] || 'bg-gray-100 text-gray-700';
+    }
+
+    function renderCover(post, isFeatured) {
+      if (post.thumbnail) {
+        return `<img src="${escapeHtml(post.thumbnail)}" alt="${escapeHtml(post.title || '')}" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+          ${isFeatured ? '<div class="absolute top-4 left-4"><span class="px-3 py-1 bg-primary text-white text-xs font-bold rounded-full shadow">LATEST</span></div>' : ''}`;
+      }
+      const cover = CATEGORY_COVERS[post.category] || CATEGORY_COVERS['지역소식'];
+      const shortTitle = escapeHtml(post.title || '').split('—')[0].trim();
+      return `<div class="w-full h-full bg-gradient-to-br ${cover.bg} relative overflow-hidden p-5 flex flex-col justify-between text-white">
+          <div class="absolute inset-0 opacity-15" style="background-image:linear-gradient(rgba(255,255,255,0.25) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,0.25) 1px, transparent 1px);background-size:24px 24px;"></div>
+          <div class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-white/10 blur-2xl"></div>
+          <div class="relative z-10 flex items-center justify-between gap-2">
+            ${isFeatured
+              ? '<span class="px-2.5 py-0.5 bg-primary text-white text-[11px] font-extrabold rounded-full shadow tracking-wide">LATEST</span>'
+              : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${cover.pill}"><span class="material-symbols-outlined text-[14px]">${cover.icon}</span> ${escapeHtml(post.category || '소식')}</span>`}
+            <span class="text-[10px] font-semibold tracking-wider text-white/60 uppercase">DAESIN REPORT</span>
+          </div>
+          <div class="relative z-10 my-auto py-2">
+            <p class="text-[11px] font-semibold ${cover.accent} mb-1 flex items-center gap-1">
+              <span class="material-symbols-outlined text-[15px]">${cover.icon}</span> ${cover.label}
+            </p>
+            <p class="${isFeatured ? 'text-lg md:text-xl' : 'text-sm'} font-extrabold leading-snug line-clamp-2 break-keep text-white/95">${shortTitle}</p>
+          </div>
+          <div class="relative z-10 flex items-center justify-between text-[10px] text-white/60 border-t border-white/15 pt-2">
+            <span>대신공인중개사사무소</span>
+            <span>${escapeHtml(post.date || '')}</span>
+          </div>
+        </div>`;
     }
 
     function renderList() {
@@ -285,24 +323,23 @@
 
       container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
     ${filtered.map((post, i) => {
-        const summary = markdownToText(post.content || '').slice(0, 80);
+        const summary = markdownToText(post.content || '').slice(0, 90);
         const color = getColor(post.category);
         const href = `/news/${encodeURIComponent(post.id)}`;
         if (i === 0) {
-          return `<article class="lg:col-span-2 bento-card-hover bg-white border border-hairline rounded-xl overflow-hidden">
+          return `<article class="lg:col-span-2 bento-card-hover bg-white border border-hairline rounded-xl overflow-hidden shadow-sm">
           <a href="${href}" class="flex flex-col md:flex-row h-full text-inherit no-underline">
-            <div class="md:w-1/2 relative bg-surface-container-low flex items-center justify-center h-48 md:h-auto">
-              <span class="material-symbols-outlined text-[80px] text-primary/20">article</span>
-              <div class="absolute top-4 left-4"><span class="px-3 py-1 bg-primary text-white text-xs font-bold rounded-full">LATEST</span></div>
+            <div class="md:w-1/2 relative h-52 md:h-auto min-h-[210px] overflow-hidden">
+              ${renderCover(post, true)}
             </div>
             <div class="p-lg md:w-1/2 flex flex-col justify-between">
               <div>
-                <div class="flex gap-sm mb-md">
+                <div class="flex items-center gap-sm mb-md">
                   <span class="px-2 py-0.5 rounded text-xs font-bold ${color}">${escapeHtml(post.category || '소식')}</span>
                   <span class="text-muted-text text-xs">${escapeHtml(post.date || '')}</span>
                 </div>
-                <h2 class="text-2xl font-bold text-ink mb-md leading-tight hover:text-primary transition-colors">${escapeHtml(post.title || '')}</h2>
-                <p class="text-muted-text text-sm line-clamp-3">${escapeHtml(summary)}${summary.length >= 80 ? '…' : ''}</p>
+                <h2 class="text-2xl font-bold text-ink mb-md leading-tight hover:text-primary transition-colors break-keep">${escapeHtml(post.title || '')}</h2>
+                <p class="text-muted-text text-sm line-clamp-3 leading-relaxed">${escapeHtml(summary)}${summary.length >= 90 ? '…' : ''}</p>
               </div>
               <div class="mt-lg flex items-center justify-between">
                 <span class="text-xs text-muted-text">대신부동산</span>
@@ -312,18 +349,20 @@
           </a>
         </article>`;
         }
-        return `<article class="bento-card-hover bg-white border border-hairline rounded-xl overflow-hidden">
-        <a href="${href}" class="block h-full text-inherit no-underline">
-          <div class="h-40 bg-surface-container-low flex items-center justify-center">
-            <span class="material-symbols-outlined text-[56px] text-primary/20">article</span>
+        return `<article class="bento-card-hover bg-white border border-hairline rounded-xl overflow-hidden shadow-sm">
+        <a href="${href}" class="flex flex-col h-full text-inherit no-underline">
+          <div class="h-44 relative overflow-hidden">
+            ${renderCover(post, false)}
           </div>
-          <div class="p-md">
-            <div class="flex gap-sm mb-sm">
-              <span class="px-2 py-0.5 rounded text-xs font-bold ${color}">${escapeHtml(post.category || '소식')}</span>
-              <span class="text-muted-text text-xs">${escapeHtml(post.date || '')}</span>
+          <div class="p-md flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-sm mb-sm">
+                <span class="px-2 py-0.5 rounded text-xs font-bold ${color}">${escapeHtml(post.category || '소식')}</span>
+                <span class="text-muted-text text-xs">${escapeHtml(post.date || '')}</span>
+              </div>
+              <h3 class="font-bold text-base text-ink mb-sm line-clamp-2 hover:text-primary transition-colors break-keep">${escapeHtml(post.title || '')}</h3>
+              <p class="text-xs text-muted-text line-clamp-2 leading-relaxed">${escapeHtml(summary)}${summary.length >= 90 ? '…' : ''}</p>
             </div>
-            <h3 class="font-bold text-base text-ink mb-sm line-clamp-2 hover:text-primary transition-colors">${escapeHtml(post.title || '')}</h3>
-            <p class="text-xs text-muted-text line-clamp-2">${escapeHtml(summary)}${summary.length >= 80 ? '…' : ''}</p>
           </div>
         </a>
       </article>`;

@@ -206,6 +206,7 @@ function markdownToText(src) {
   return src
     .replace(/```[\s\S]*?```/g, '')
     .replace(/`[^`]*`/g, '')
+    .replace(/^#\s+.+\n*/m, '')
     .replace(/^#{1,6}\s+/gm, '')
     .replace(/\*\*(.+?)\*\*/g, '$1')
     .replace(/\*(.+?)\*/g, '$1')
