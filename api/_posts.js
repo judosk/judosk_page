@@ -172,50 +172,27 @@ const CATEGORY_COLORS = {
   '전문가칼럼': 'bg-pink-100 text-pink-700'
 };
 
-const CATEGORY_COVERS = {
-  '정책': {
-    bg: 'from-blue-950 via-blue-900 to-slate-900',
-    accent: 'text-sky-300',
-    pill: 'bg-sky-400/20 text-sky-200 border-sky-300/30',
-    icon: 'policy',
-    label: '부동산 정책 · 제도 분석'
-  },
-  '지역소식': {
-    bg: 'from-emerald-950 via-teal-900 to-slate-900',
-    accent: 'text-emerald-300',
-    pill: 'bg-emerald-400/20 text-emerald-200 border-emerald-300/30',
-    icon: 'location_city',
-    label: '중계동 지역 브리핑'
-  },
-  '시장동향': {
-    bg: 'from-slate-900 via-blue-950 to-amber-950',
-    accent: 'text-amber-300',
-    pill: 'bg-amber-400/20 text-amber-200 border-amber-300/30',
-    icon: 'trending_up',
-    label: '중계동 현장 시황 리포트'
-  },
-  '단지정보': {
-    bg: 'from-indigo-950 via-purple-900 to-slate-900',
-    accent: 'text-purple-300',
-    pill: 'bg-purple-400/20 text-purple-200 border-purple-300/30',
-    icon: 'apartment',
-    label: '핵심 단지 · 정비사업 분석'
-  },
-  '전문가칼럼': {
-    bg: 'from-slate-900 via-rose-950 to-slate-900',
-    accent: 'text-rose-300',
-    pill: 'bg-rose-400/20 text-rose-200 border-rose-300/30',
-    icon: 'workspace_premium',
-    label: '대신부동산 전문가 칼럼'
-  }
+const CATEGORY_COVER_IMAGES = {
+  '정책': '/images/cover-policy.svg',
+  '지역소식': '/images/cover-local.svg',
+  '시장동향': '/images/cover-market.svg',
+  '단지정보': '/images/cover-complex.svg',
+  '전문가칼럼': '/images/cover-column.svg'
 };
 
 function getCategoryColor(cat) {
   return CATEGORY_COLORS[cat] || 'bg-gray-100 text-gray-700';
 }
 
-function getCategoryCover(cat) {
-  return CATEGORY_COVERS[cat] || CATEGORY_COVERS['지역소식'];
+function getPostCoverImage(post) {
+  if (post && post.thumbnail) return post.thumbnail;
+  const title = String((post && post.title) || '');
+  const cat = String((post && post.category) || '');
+  if (/허가|규제|유예|세제|정책|대출/.test(title)) return '/images/cover-policy.svg';
+  if (cat && CATEGORY_COVER_IMAGES[cat]) return CATEGORY_COVER_IMAGES[cat];
+  if (/재건축|재개발|백사마을|주공/.test(title)) return '/images/cover-complex.svg';
+  if (/시황|시세|매수|전세|월세|시장/.test(title)) return '/images/cover-market.svg';
+  return '/images/cover-local.svg';
 }
 
 module.exports = {
@@ -226,5 +203,5 @@ module.exports = {
   renderMarkdown,
   markdownToText,
   getCategoryColor,
-  getCategoryCover
+  getPostCoverImage
 };

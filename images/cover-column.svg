@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg-col" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="55%" stop-color="#312E81"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="amber-col" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg-col)"/>
+  <circle cx="640" cy="120" r="160" fill="#F43F5E" fill-opacity="0.12"/>
+  <circle cx="180" cy="340" r="150" fill="#6366F1" fill-opacity="0.18"/>
+
+  <!-- Subtle Grid -->
+  <g stroke="#E2E8F0" stroke-opacity="0.08" stroke-width="1">
+    <path d="M0 90H800M0 180H800M0 270H800M0 360H800"/>
+    <path d="M160 0V450M320 0V450M480 0V450M640 0V450"/>
+  </g>
+
+  <!-- Editorial Column Report Card -->
+  <g transform="translate(115, 76)">
+    <rect x="10" y="14" width="350" height="296" rx="18" fill="#090D1F" fill-opacity="0.45"/>
+    <rect x="0" y="0" width="350" height="296" rx="18" fill="#FFFFFF"/>
+    <rect x="28" y="28" width="90" height="24" rx="12" fill="#EEF2FF"/>
+    <rect x="42" y="37" width="62" height="6" rx="3" fill="#4F46E5"/>
+    <rect x="28" y="72" width="260" height="14" rx="7" fill="#0F172A"/>
+    <rect x="28" y="98" width="210" height="14" rx="7" fill="#0F172A" fill-opacity="0.75"/>
+    <rect x="28" y="136" width="294" height="8" rx="4" fill="#CBD5E1"/>
+    <rect x="28" y="156" width="276" height="8" rx="4" fill="#CBD5E1"/>
+    <rect x="28" y="176" width="248" height="8" rx="4" fill="#CBD5E1"/>
+
+    <!-- Quote Callout inside Card -->
+    <rect x="28" y="206" width="294" height="62" rx="10" fill="#F8FAFC"/>
+    <rect x="28" y="206" width="5" height="62" rx="2.5" fill="#4F46E5"/>
+    <rect x="48" y="224" width="240" height="8" rx="4" fill="#475569" fill-opacity="0.65"/>
+    <rect x="48" y="242" width="186" height="8" rx="4" fill="#64748B" fill-opacity="0.45"/>
+  </g>
+
+  <!-- Stylized Architectural Building + Fountain Pen Nib Emblem (Right) -->
+  <g transform="translate(520, 108)">
+    <circle cx="96" cy="116" r="98" fill="#FFFFFF" fill-opacity="0.06" stroke="#C7D2FE" stroke-opacity="0.25" stroke-width="1.5"/>
+    <rect x="46" y="88" width="44" height="114" rx="4" fill="#E0E7FF" fill-opacity="0.9"/>
+    <rect x="98" y="54" width="54" height="148" rx="4" fill="#FFFFFF"/>
+    <rect x="98" y="48" width="54" height="8" rx="2" fill="url(#amber-col)"/>
+    <g fill="#4F46E5" fill-opacity="0.55">
+      <rect x="56" y="104" width="10" height="10" rx="1.5"/><rect x="72" y="104" width="10" height="10" rx="1.5"/>
+      <rect x="56" y="124" width="10" height="10" rx="1.5"/><rect x="72" y="124" width="10" height="10" rx="1.5"/>
+      <rect x="56" y="144" width="10" height="10" rx="1.5"/><rect x="72" y="144" width="10" height="10" rx="1.5"/>
+      <rect x="110" y="72" width="12" height="12" rx="1.5"/><rect x="130" y="72" width="12" height="12" rx="1.5"/>
+      <rect x="110" y="96" width="12" height="12" rx="1.5"/><rect x="130" y="96" width="12" height="12" rx="1.5"/>
+      <rect x="110" y="120" width="12" height="12" rx="1.5"/><rect x="130" y="120" width="12" height="12" rx="1.5"/>
+      <rect x="110" y="144" width="12" height="12" rx="1.5"/><rect x="130" y="144" width="12" height="12" rx="1.5"/>
+    </g>
+    <!-- Gold Ribbon Badge -->
+    <circle cx="152" cy="186" r="24" fill="url(#amber-col)"/>
+    <path d="M144 186.5L149.5 192L161 180" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
