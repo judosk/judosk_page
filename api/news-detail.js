@@ -24,7 +24,7 @@ function renderDetailHtml(post) {
     </div>
     <h1 class="text-3xl md:text-4xl font-bold text-ink mb-lg leading-tight">${escapeHtml(post.title || '')}</h1>
     <div class="flex items-center gap-md mb-lg pb-lg border-b border-hairline text-sm text-muted-text">
-      <span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[16px]">person</span> 대신부동산 (윤효숙 대표 / 양수현 실장)</span>
+      <span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[16px]">person</span> 대신부동산 (양수현 중개사 / 조승관 매니저)</span>
       <span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[16px]">calendar_today</span> ${escapeHtml(post.date || '')}</span>
     </div>
 
@@ -93,8 +93,8 @@ module.exports = async function handler(req, res) {
       dateModified: post.date,
       author: {
         '@type': 'Person',
-        name: '윤효숙 / 양수현',
-        jobTitle: '대신공인중개사 대표'
+        name: '양수현 중개사 / 조승관 매니저',
+        jobTitle: '대신공인중개사사무소'
       },
       publisher: {
         '@type': 'Organization',
